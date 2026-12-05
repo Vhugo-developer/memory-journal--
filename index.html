@@ -3,21 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tela inicial</title>
+    <title>Meu Diário de Memórias</title>
     <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#231437">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.json">
 </head>
 <body>
 
+    <!-- ==========================================
+         1. TELAS DE ACESSO (LOGIN, CADASTRO, RECUPERAÇÃO)
+         ========================================== -->
+    <section id="login" class="tela tela_login tela_ativa">
+        <header class="menu_topo_login">
+            <h1 class="titulo_diario_login">Meu Diário de Memórias ♡</h1>
+        </header>
+
+        <main class="painel_login">
+            <h2 class="titulo_painel_login">Bem-vinda de volta! 🌸</h2>
+            <p class="texto_painel_login">Entre com seu login e senha para continuar.</p>
+
+            <div class="campo_login">
+                <label for="identificacao_login">Login</label>
+                <input type="text" id="identificacao_login" placeholder="Digite seu login" autocomplete="username">
+            </div>
+
+            <div class="campo_senha_login">
+                <label for="senha_login">Senha</label>
+                <input type="password" id="senha_login" placeholder="Digite sua senha" autocomplete="current-password">
+            </div>
+
+            <div id="erro_login" class="mensagem_erro_acesso" aria-live="polite"></div>
+
+            <button type="button" class="esqueci_senha" onclick="AbrirSecao('recuperacao_senha')">
+                Esqueci minha senha
+            </button>
+
+            <button type="button" class="entrar_conta" onclick="FazerLogin()">
+                Entrar
+            </button>
+
+            <div class="bloco_criar_conta">
+                <span class="texto_criar_conta">Ainda não tem uma conta?</span>
+                <button type="button" class="botao_criar_conta" onclick="AbrirSecao('cadastro')">
+                    Criar conta
+                </button>
+            </div>
+        </main>
+    </section>
+
+    <section id="cadastro" class="tela tela_cadastro">
+        <header class="menu_topo_login">
+            <h1 class="titulo_diario_login">Criar Conta ♡</h1>
+        </header>
+
+        <main class="painel_login">
+            <h2 class="titulo_painel_login">Novo acesso ✨</h2>
+            <p class="texto_painel_login">Crie seu login e senha na hora. Digite ambos duas vezes para confirmar.</p>
+
+            <div class="campo_login">
+                <label for="novo_login">Login</label>
+                <input type="text" id="novo_login" placeholder="Digite seu login" autocomplete="off">
+            </div>
+
+            <div class="campo_login">
+                <label for="confirmar_novo_login">Confirmar login</label>
+                <input type="text" id="confirmar_novo_login" placeholder="Digite seu login novamente" autocomplete="off">
+            </div>
+
+            <div class="campo_senha_login">
+                <label for="nova_senha_cadastro">Senha</label>
+                <input type="password" id="nova_senha_cadastro" placeholder="Crie sua senha" autocomplete="new-password">
+            </div>
+
+            <div class="campo_senha_login">
+                <label for="confirmar_senha_cadastro">Confirmar senha</label>
+                <input type="password" id="confirmar_senha_cadastro" placeholder="Digite sua senha novamente" autocomplete="new-password">
+            </div>
+
+            <div id="erro_cadastro" class="mensagem_erro_acesso" aria-live="polite"></div>
+
+            <button type="button" class="entrar_conta" onclick="CriarContaNaHora()">
+                Criar conta agora
+            </button>
+
+            <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
+                ⬅ Voltar para o login
+            </button>
+        </main>
+    </section>
+
+    <section id="recuperacao_senha" class="tela tela_recuperacao">
+        <header class="menu_topo_login">
+            <h1 class="titulo_diario_login">Recuperar Senha 🔐</h1>
+        </header>
+
+        <div class="painel_recuperacao_senha">
+            <div class="etapa_identificacao_recuperacao">
+                <h2 class="titulo_recuperacao_senha">Informe seu login</h2>
+                <p class="texto_recuperacao_senha">Digite o login cadastrado para redefinir sua senha.</p>
+
+                <div class="campo_identificacao_recuperacao">
+                    <label for="identificacao_recuperacao">Login</label>
+                    <input type="text" id="identificacao_recuperacao" placeholder="Digite seu login">
+                </div>
+
+                <div id="erro_recuperacao" class="mensagem_erro_acesso" aria-live="polite"></div>
+
+                <button type="button" class="enviar_codigo_recuperacao" onclick="IniciarRecuperacaoSenha()">
+                    Continuar
+                </button>
+                <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
+                    ⬅ Voltar para o login
+                </button>
+            </div>
+
+            <div class="etapa_nova_senha" hidden>
+                <h2 class="titulo_nova_senha">Criar nova senha 🔑</h2>
+                <p class="texto_nova_senha">Escolha uma nova senha para proteger sua conta.</p>
+
+                <div class="campo_nova_senha">
+                    <label for="nova_senha">Nova senha</label>
+                    <input type="password" id="nova_senha" placeholder="Digite sua nova senha">
+                </div>
+
+                <div class="campo_confirmar_senha">
+                    <label for="confirmar_nova_senha">Confirmar nova senha</label>
+                    <input type="password" id="confirmar_nova_senha" placeholder="Confirme sua nova senha">
+                </div>
+
+                <div id="erro_nova_senha_rec" class="mensagem_erro_acesso" aria-live="polite"></div>
+
+                <button type="button" class="salvar_nova_senha" onclick="SalvarNovaSenhaRecuperacao()">
+                    Confirmar nova senha
+                </button>
+            </div>
+
+            <div class="etapa_senha_validada" hidden>
+                <div class="icone_senha_validada"><span>✓</span></div>
+                <h2 class="titulo_senha_validada">Senha alterada! 💜</h2>
+                <p class="texto_senha_validada">Sua senha foi atualizada com sucesso.</p>
+                <button type="button" class="ir_para_login" onclick="AbrirSecao('login')">
+                    Fazer login
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. TELA INICIAL
+         ========================================== -->
     <section class="tela tela_inicial" id="inicial">
-        
-        <!-- Barra superior: Perfil e Configurações -->
         <header class="topo_barra">
-            <button class="btn_perfil" onclick="AbrirSecao('perfil')">
-                <span class="perfil_icone">👤</span>
+            <button class="btn_perfil" type="button" onclick="AbrirSecao('perfil')">
+                <span class="perfil_icone" id="container_foto_inicial">
+                    <img id="foto_inicial_usuario" src="" alt="Foto de perfil">
+                    <svg class="icone_perfil_svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
                 <span class="perfil_texto">Abrir perfil</span>
             </button>
 
-            <button class="btn_config" onclick="AbrirSecao('configuracoes')" aria-label="Configurações">
+            <button class="btn_config" type="button" onclick="AbrirSecao('configuracoes')" aria-label="Configurações">
                 <svg class="icone_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -25,361 +175,687 @@
             </button>
         </header>
 
-        <!-- Conteúdo principal -->
         <div class="painel_principal">
-            
             <div class="cabecalho_diario">
                 <h1 class="nome_do_site">Meu diário de memórias ❤</h1>
                 <p class="subtitulo_diario">💫 O que vai escrever hoje? 🖊</p>
             </div>
 
-            <!-- Lista de seções com rolagem -->
             <nav class="grade_botoes">
-                <button class="secao_botao" onclick="AbrirSecao('historias')">
-                    <span class="icone">📝</span>
-                    <span>Minhas Histórias</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('historias')">
+                    <span class="icone">📝</span><span>Minhas Histórias</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('memorias')">
-                    <span class="icone">💭</span>
-                    <span>Minhas Memórias</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('memorias')">
+                    <span class="icone">💭</span><span>Minhas Memórias</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('livros')">
-                    <span class="icone">📚</span>
-                    <span>Livros</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('livros')">
+                    <span class="icone">📚</span><span>Livros</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('filmes')">
-                    <span class="icone">🎬</span>
-                    <span>Filmes</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('filmes')">
+                    <span class="icone">🎬</span><span>Filmes</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('compras')">
-                    <span class="icone">🛍️</span>
-                    <span>Compras</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('compras')">
+                    <span class="icone">🛍️</span><span>Compras</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('financas')">
-                    <span class="icone">💸</span>
-                    <span>Finanças</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('financas')">
+                    <span class="icone">💸</span><span>Finanças</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('cabelos')">
-                    <span class="icone">💇‍♀️</span>
-                    <span>Cabelos</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('cabelos')">
+                    <span class="icone">💇‍♀️</span><span>Cabelos</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('calendario')">
-                    <span class="icone">📅</span>
-                    <span>Calendário</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('calendario')">
+                    <span class="icone">📅</span><span>Calendário</span>
                 </button>
-
-                <button class="secao_botao" onclick="AbrirSecao('autocuidado')">
-                    <span class="icone">🌸</span>
-                    <span>Autocuidado</span>
-                </button>
-
-                <button class="secao_botao criar_novo" onclick="AbrirSecao('criar_secao')">
-                    <span class="icone">➕</span>
-                    <span>Criar Novo</span>
+                <button class="secao_botao" type="button" onclick="AbrirSecao('autocuidado')">
+                    <span class="icone">🌸</span><span>Autocuidado</span>
                 </button>
             </nav>
-
         </div>
-
     </section>
 
-    <!-- HISTÓRIAS -->
+    <!-- ==========================================
+         3. SEÇÕES DE LISTAGEM DE PASTAS
+         ========================================== -->
     <section class="tela historias_tela" id="historias">
         <div class="painel_fundo_secoes tela_fundo_historias">
-
             <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
-                    <h2 class="titulo_secao">🐺 Minhas Histórias</h2>
+                    <h2 class="titulo_secao">📝 Minhas Histórias</h2>
                 </div>
-                <p class="descricao_secao">
-                    Um cantinho especial para dar vida à imaginação,
-                    criar histórias e transformar ideias em palavras.
-                </p>
+                <p class="descricao_secao">Um cantinho especial para dar vida à imaginação, criar histórias e transformar ideias em palavras.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_historias')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_historias')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- MEMÓRIAS -->
     <section class="tela memorias_tela" id="memorias">
         <div class="painel_fundo_secoes tela_fundo_memorias">
-
             <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
                     <h2 class="titulo_secao">💭 Minhas Memórias</h2>
                 </div>
-                <p class="descricao_secao">
-                    Espaço para escrever pensamentos, ideias, lembretes
-                    e informações que deseja guardar.
-                </p>
+                <p class="descricao_secao">Espaço para anotar coisas importantes que você deseja lembrar e acompanhar.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_memorias')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_memorias')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- LIVROS -->
     <section class="tela livros_tela" id="livros">
         <div class="painel_fundo_secoes tela_fundo_livros">
-
             <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
                     <h2 class="titulo_secao">📚 Livros</h2>
                 </div>
-                <p class="descricao_secao">
-                    Lugar para organizar livros, registrar o que leu
-                    e guardar recomendações.
-                </p>
+                <p class="descricao_secao">Organize os livros que quer ler e marque os que já finalizou.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_livros')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_livros')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- FILMES -->
     <section class="tela filmes_tela" id="filmes">
         <div class="painel_fundo_secoes tela_fundo_filmes">
-
             <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
                     <h2 class="titulo_secao">🎬 Filmes</h2>
                 </div>
-                <p class="descricao_secao">
-                    Lugar para organizar filmes, registrar o que já assistiu
-                    e guardar recomendações.
-                </p>
+                <p class="descricao_secao">Anote os filmes que deseja assistir e marque como visto quando terminar.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_filmes')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_filmes')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- CABELOS -->
-    <section class="tela cabelos_tela" id="cabelos">
-        <div class="painel_fundo_secoes tela_fundo_cabelos">
-
-            <header class="menu_topo_criacao_pastas">
-                <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
-                        <span class="retorno_icone">Voltar</span>
-                    </button>
-                    <h2 class="titulo_secao">💇‍♀️ Cabelos</h2>
-                </div>
-                <p class="descricao_secao">
-                    Espaço para salvar referências de cortes, cores e penteados,
-                    além de acompanhar cuidados e mudanças no cabelo.
-                </p>
-            </header>
-
-            <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_cabelos')" aria-label="Criar nova pasta"></button>
-
-        </div>
-    </section>
-
-    <!-- AUTOCUIDADO -->
-    <section class="tela autocuidado_tela" id="autocuidado">
-        <div class="painel_fundo_secoes tela_fundo_autocuidado">
-
-            <header class="menu_topo_criacao_pastas">
-                <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
-                        <span class="retorno_icone">Voltar</span>
-                    </button>
-                    <h2 class="titulo_secao">🌸 Autocuidado</h2>
-                </div>
-                <p class="descricao_secao">
-                    Área dedicada a registrar rotinas, cuidados pessoais,
-                    hábitos e atividades voltadas ao bem-estar.
-                </p>
-            </header>
-
-            <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_autocuidado')" aria-label="Criar nova pasta"></button>
-
-        </div>
-    </section>
-
-    <!-- FINANÇAS -->
-    <section class="tela financas_tela" id="financas">
-        <div class="painel_fundo_secoes tela_fundo_financas">
-
-            <header class="menu_topo_criacao_pastas">
-                <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
-                        <span class="retorno_icone">Voltar</span>
-                    </button>
-                    <h2 class="titulo_secao">💸 Finanças</h2>
-                </div>
-                <p class="descricao_secao">
-                    Área para organizar o dinheiro, registrar pagamentos,
-                    acompanhar despesas e controlar o orçamento mensal.
-                </p>
-            </header>
-
-            <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_financas')" aria-label="Criar nova pasta"></button>
-
-        </div>
-    </section>
-
-    <!-- COMPRAS -->
     <section class="tela compras_tela" id="compras">
         <div class="painel_fundo_secoes tela_fundo_compras">
-
             <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
                     <h2 class="titulo_secao">🛍️ Compras</h2>
                 </div>
-                <p class="descricao_secao">
-                    Espaço para criar listas de compras, salvar produtos desejados
-                    e acompanhar itens que pretende adquirir.
-                </p>
+                <p class="descricao_secao">Crie listas de compras, salve desejos e marque o que já adquiriu.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_compras')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_compras')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- CALENDÁRIO -->
+    <section class="tela autocuidado_tela" id="autocuidado">
+        <div class="painel_fundo_secoes tela_fundo_autocuidado">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 class="titulo_secao">🌸 Autocuidado</h2>
+                </div>
+                <p class="descricao_secao">Metas de corpo, saúde, hábitos e rotinas voltadas ao seu bem-estar.</p>
+            </header>
+            <div class="painel_pastas_secao_pastas"></div>
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_autocuidado')" aria-label="Criar nova pasta"></button>
+        </div>
+    </section>
+
+    <section class="tela cabelos_tela" id="cabelos">
+        <div class="painel_fundo_secoes tela_fundo_cabelos">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 class="titulo_secao">💇‍♀️ Cabelos</h2>
+                </div>
+                <p class="descricao_secao">Referências de cortes, cores, penteados e cronograma capilar.</p>
+            </header>
+            <div class="painel_pastas_secao_pastas"></div>
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_cabelos')" aria-label="Criar nova pasta"></button>
+        </div>
+    </section>
+
+    <section class="tela financas_tela" id="financas">
+        <div class="painel_fundo_secoes tela_fundo_financas">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 class="titulo_secao">💸 Finanças</h2>
+                </div>
+                <p class="descricao_secao">Organize seu salário mensal, despesas e sobras ao longo do ano.</p>
+            </header>
+            <div class="painel_pastas_secao_pastas"></div>
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_financas')" aria-label="Criar nova pasta"></button>
+        </div>
+    </section>
+
     <section class="tela calendario_tela" id="calendario">
         <div class="painel_fundo_secoes tela_fundo_calendario">
-
-            <header class="menu_topo_criacao_pastas menu_topo_calendario">
+            <header class="menu_topo_criacao_pastas">
                 <div class="botao_voltar_menu_secao">
-                    <button class="retornar_criacao_pastas" onclick="AbrirSecao('inicial')">
-                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="19" y1="12" x2="5" y2="12"></line>
-                            <polyline points="12 19 5 12 12 5"></polyline>
-                        </svg>
+                    <button class="retornar_criacao_pastas" type="button" onclick="AbrirSecao('inicial')">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                         <span class="retorno_icone">Voltar</span>
                     </button>
                     <h2 class="titulo_secao">📅 Calendário</h2>
                 </div>
-                <p class="descricao_secao">
-                    Área para registrar compromissos, datas importantes,
-                    eventos e lembretes.
-                </p>
+                <p class="descricao_secao">Registre compromissos, datas importantes, eventos e lembretes.</p>
             </header>
-
             <div class="painel_pastas_secao_pastas"></div>
-
-            <button class="criacao_pastas" onclick="CriarPasta('tela_fundo_calendario')" aria-label="Criar nova pasta"></button>
-
+            <button class="criacao_pastas" type="button" onclick="CriarPasta('tela_fundo_calendario')" aria-label="Criar nova pasta"></button>
         </div>
     </section>
 
-    <!-- MODELO DE PASTA (Clonado pelo JavaScript) -->
+    <!-- ==========================================
+         4. TELAS INTERNAS DAS PASTAS
+         ========================================== -->
+
+    <!-- 4A. TELA INTERNA: MINHAS HISTÓRIAS (ESCRITA LIVRE HARMONIZADA) -->
+    <section class="tela pasta_interna_tela" id="pasta_interna">
+        <div class="painel_fundo_caderno">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button class="retornar_criacao_pastas" type="button" id="btn_voltar_secao_pasta">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 class="titulo_secao" id="titulo_pasta_aberta">📝 História</h2>
+                </div>
+            </header>
+
+            <div class="painel_caderno">
+                <div class="cabecalho_caderno">
+                    <p class="descricao_caderno" id="descricao_pasta_aberta"></p>
+                    <span class="status_salvamento_caderno" id="status_salvamento_pasta">Salvo ✓</span>
+                </div>
+
+                <textarea
+                    class="area_escrita_caderno"
+                    id="texto_pasta_aberta"
+                    placeholder="Solte sua imaginação e escreva sua história livremente aqui..."
+                    spellcheck="false"
+                ></textarea>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4B. TELA INTERNA UNIFICADA DE CHECKLIST (AUTOCUIDADO, FILMES, LIVROS, MEMÓRIAS, COMPRAS) -->
+    <section class="tela" id="pasta_lista_itens">
+        <div id="fundo_pasta_lista" class="painel_fundo_secoes">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button type="button" id="btn_voltar_pasta_lista" class="retornar_criacao_pastas">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 id="titulo_pasta_lista" class="titulo_secao">📁 Pasta</h2>
+                </div>
+                <p id="descricao_pasta_lista" class="descricao_secao"></p>
+            </header>
+
+            <div class="lista_itens_area_rolavel">
+                <div id="container_itens_lista" class="lista_itens_container"></div>
+            </div>
+
+            <div class="rodape_adicionar_item">
+                <button type="button" id="btn_abrir_dialog_item" class="cab_btn_criar_bloco">
+                    + Adicionar item
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4C. TELA INTERNA: CABELOS (BLOCOS COM FOTOS E LINKS) -->
+    <section id="pasta_cabelos_blocos" class="tela tela_fundo_cabelos">
+        <div class="painel_fundo_secoes tela_fundo_cabelos">
+            <header class="menu_topo_criacao_pastas">
+                <div class="botao_voltar_menu_secao">
+                    <button type="button" id="btn_voltar_secao_cabelos" class="retornar_criacao_pastas">
+                        <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span class="retorno_icone">Voltar</span>
+                    </button>
+                    <h2 id="titulo_pasta_cabelos" class="titulo_secao">💇‍♀️ Cabelos</h2>
+                </div>
+                <p class="descricao_secao">Salve referências de cortes, cores, penteados e anotações de cuidados.</p>
+            </header>
+
+            <div class="cab_area_rolavel">
+                <div id="cab_lista_blocos" class="cab_lista_blocos"></div>
+                <div class="cab_rodape_criar_bloco">
+                    <button type="button" id="cab_btn_criar_bloco" class="cab_btn_criar_bloco">+ Criar bloco</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4D. TELA INTERNA: FINANÇAS ANUAL -->
+    <section id="pasta_financas_anual" class="tela tela_fundo_financas">
+        <div class="fin_topo_barra">
+            <button id="btn_voltar_secao_financas" type="button" class="fin_btn_voltar">⬅ Voltar</button>
+            <h2 id="titulo_financas_ano" class="fin_titulo_ano">💰 Finanças</h2>
+        </div>
+        <p class="fin_subtitulo_ano">Role para ver todos os meses do ano. Defina o salário de cada mês e adicione suas contas.</p>
+        <div id="lista_meses_financas" class="fin_lista_meses"></div>
+    </section>
+
+    <!-- 4E. TELA INTERNA: CALENDÁRIO ANUAL -->
+    <section id="pasta_calendario_anual" class="tela tela_fundo_calendario">
+        <div class="cal_topo_barra">
+            <button id="btn_voltar_secao_calendario" type="button" class="cal_btn_voltar">⬅ Voltar</button>
+            <h2 id="titulo_calendario_ano" class="cal_titulo_ano">📅 Calendário</h2>
+        </div>
+        <p class="cal_subtitulo_ano">Clique em um dia para selecionar e adicione seus eventos abaixo de cada mês.</p>
+        <div id="lista_meses_calendario" class="cal_lista_meses"></div>
+    </section>
+
+    <!-- ==========================================
+         5. PERFIL, DADOS PESSOAIS E CONFIGURAÇÕES
+         ========================================== -->
+    <section class="tela tela_perfil" id="perfil">
+        <div class="painel_topo_tela_perfil">
+            <div class="barra_topo_perfil">
+                <button class="retornar_tela_perfil" type="button" onclick="AbrirSecao('inicial')">
+                    <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span class="retorno_icone">Voltar</span>
+                </button>
+                <h1 class="perfil_texto">Perfil</h1>
+            </div>
+
+            <div class="painel_topo_perfil">
+                <div class="imagem_foto_perfil_tela_foto_perfil" id="container_foto_perfil">
+                    <svg class="avatar_placeholder_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <img id="foto_perfil_usuario" src="" alt="Foto de perfil">
+                </div>
+                <input type="file" id="input_foto_perfil" accept="image/*" hidden>
+                <button class="alterar_foto_perfil" type="button" onclick="AlterarFoto()">Alterar foto</button>
+            </div>
+        </div>
+
+        <div class="painel_central_tela_perfil">
+            <div class="painel_esq_perfil">
+                <div class="lista_dados_perfil">
+                    <span class="nome_usuario" id="perfil_nome_usuario">Nome de usuário</span>
+                    <span class="idade_perfil" id="perfil_idade">Idade</span>
+                    <span class="altura_perfil" id="perfil_altura">Altura</span>
+                    <span class="peso_perfil" id="perfil_peso">Peso</span>
+                    <span class="email_perfil" id="perfil_email">E-mail</span>
+                    <span class="telefone_perfil" id="perfil_telefone">Telefone</span>
+                </div>
+                <button class="alterar_dados_pessoais" type="button" onclick="AbrirSecao('dados_pessoais')">
+                    Alterar dados pessoais
+                </button>
+            </div>
+
+            <div class="painel_dir_perfil">
+                <span class="config_perfil">⚙️ Conta</span>
+                <div class="acoes_conta_perfil">
+                    <button class="sair_da_conta" type="button" onclick="AbrirDialogSair()">Sair da conta</button>
+                    <button class="trocar_de_conta" type="button" onclick="AbrirDialogTrocarConta()">Trocar de conta</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="painel_baixo_tela_perfil">
+            <div class="painel_texto_fofo_tela_perfil">
+                <span class="texto_fofo_tela_perfil">Sua jornada sempre será a mais bela 🌻</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tela tela_dados_pessoais" id="dados_pessoais">
+        <div class="painel_dados_pessoais_fundo">
+            <header class="menu_topo_dados_pessoais">
+                <button class="retornar_tela_perfil" type="button" onclick="AbrirSecao('perfil')">
+                    <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span class="retorno_icone">Voltar</span>
+                </button>
+                <h1 class="titulo_dados_pessoais">Dados pessoais</h1>
+            </header>
+
+            <form class="form_dados_pessoais" id="form_dados_pessoais" novalidate>
+                <div class="campo_dado_pessoal">
+                    <label for="input_dp_nome">Nome</label>
+                    <input type="text" id="input_dp_nome" placeholder="Seu nome" maxlength="60">
+                </div>
+
+                <div class="linha_dupla_dados_pessoais">
+                    <div class="campo_dado_pessoal">
+                        <label for="input_dp_idade">Idade</label>
+                        <input type="number" id="input_dp_idade" placeholder="Ex: 24" min="1" max="120" inputmode="numeric">
+                    </div>
+                    <div class="campo_dado_pessoal">
+                        <label for="input_dp_peso">Peso (kg)</label>
+                        <input type="text" id="input_dp_peso" placeholder="Ex: 65 kg" inputmode="decimal">
+                    </div>
+                    <div class="campo_dado_pessoal">
+                        <label for="input_dp_altura">Altura (m)</label>
+                        <input type="text" id="input_dp_altura" placeholder="Ex: 1,68" inputmode="decimal">
+                    </div>
+                </div>
+
+                <div class="campo_dado_pessoal">
+                    <label for="input_dp_email">E-mail</label>
+                    <input type="email" id="input_dp_email" placeholder="seuemail@exemplo.com" autocomplete="email">
+                </div>
+
+                <div class="campo_dado_pessoal">
+                    <label for="input_dp_telefone">Número de telefone</label>
+                    <input type="tel" id="input_dp_telefone" placeholder="(21) 99999-9999" inputmode="tel" autocomplete="tel">
+                </div>
+
+                <div id="mensagem_dados_pessoais" class="mensagem_dados_pessoais" aria-live="polite"></div>
+
+                <div class="acoes_dados_pessoais">
+                    <button type="button" class="btn_dp_cancelar" id="btn_cancelar_dados_pessoais">Cancelar</button>
+                    <button type="submit" class="btn_dp_salvar" id="btn_salvar_dados_pessoais">Salvar dados</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="tela tela_configuracoes" id="configuracoes">
+        <div class="menu_topo__configuracoes">
+            <button class="retornar_tela_configuracoes" type="button" onclick="AbrirSecao('inicial')" aria-label="Voltar">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Voltar</span>
+            </button>
+
+            <div class="painel_titulo_config">
+                <h1 class="titulo_topo_configuracoes">Configurações</h1>
+                <span class="texto_menu_topo_config">Personalize seu diário 💜</span>
+            </div>
+        </div>
+
+        <button class="alterar_dados_pessoais_tela_configuracoes" type="button" onclick="AbrirSecao('perfil')">
+            <span class="imagem_foto_perfil_tela_configuracoes" id="container_foto_config">
+                <svg class="avatar_placeholder_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <img id="foto_config_usuario" src="" alt="Foto de perfil">
+            </span>
+
+            <div class="painel_alterar_dados_pessoais">
+                <span class="titulo__alterar_dados_tela_configuracoes">Meu Diário 💜</span>
+                <span>Alterar Dados Pessoais</span>
+            </div>
+
+            <span class="emogi_alterar_dados_tela_configuracoes">❯</span>
+        </button>
+
+        <div class="menu_tema_global">
+            <span class="titulo_menu_temas">Personalização e Temas</span>
+            <span class="texto_temas">Temas Completos</span>
+
+            <div class="grade_temas_configuracoes">
+                <button class="tema_1 btn_selecao_config" type="button" data-tema="magico" onclick="SelecionarTemaConfig('magico')">
+                    <div class="tema_1_img"></div>
+                    <span class="tema_1_texto">Mágico</span>
+                </button>
+                <button class="tema_2 btn_selecao_config" type="button" data-tema="pascoa" onclick="SelecionarTemaConfig('pascoa')">
+                    <div class="tema_2_img"></div>
+                    <span class="tema_2_texto">Páscoa</span>
+                </button>
+                <button class="tema_3 btn_selecao_config" type="button" data-tema="natal" onclick="SelecionarTemaConfig('natal')">
+                    <div class="tema_3_img"></div>
+                    <span class="tema_3_texto">Natal</span>
+                </button>
+                <button class="tema_4 btn_selecao_config" type="button" data-tema="halloween" onclick="SelecionarTemaConfig('halloween')">
+                    <div class="tema_4_img"></div>
+                    <span class="tema_4_texto">Halloween</span>
+                </button>
+                <button class="tema_5 btn_selecao_config" type="button" data-tema="estelar" onclick="SelecionarTemaConfig('estelar')">
+                    <div class="tema_5_img"></div>
+                    <span class="tema_5_texto">Estelar</span>
+                </button>
+            </div>
+
+            <div class="modo_noturno_painel">
+                <span class="texto_modo_noturno">Modo noturno</span>
+                <button class="botao_modo_noturno" type="button" id="btn_modo_noturno" onclick="AlternarModoNoturno()" aria-label="Alternar modo claro e noturno">
+                    ☀️ / 🌙
+                </button>
+            </div>
+        </div>
+
+        <div class="personalizar_pastas">
+            <div class="titulo_painel_personalizar_pastas">
+                <span class="texto_titulo_1_personalizar_pastas">Escrita dentro de Histórias</span>
+                <span class="texto_titulo_2_personalizar_pastas">(customização opcional do caderno)</span>
+            </div>
+
+            <div class="painel_selecionar_cores_tela_fundo_pasta">
+                <span class="cor_fundo_pastas">Cor de fundo do caderno</span>
+                <div class="paleta_cores_fundo_pastas">
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="" onclick="SelecionarCorFundoPasta('')" style="background: rgba(35, 20, 55, 0.6);" title="Padrão"></button>
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="rgba(87, 0, 248, 0.35)" onclick="SelecionarCorFundoPasta('rgba(87, 0, 248, 0.35)')" style="background-color: #5700f8;"></button>
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="rgba(158, 59, 107, 0.42)" onclick="SelecionarCorFundoPasta('rgba(158, 59, 107, 0.42)')" style="background-color: #9E3B6B;"></button>
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="rgba(43, 91, 132, 0.42)" onclick="SelecionarCorFundoPasta('rgba(43, 91, 132, 0.42)')" style="background-color: #2B5B84;"></button>
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="rgba(45, 106, 79, 0.42)" onclick="SelecionarCorFundoPasta('rgba(45, 106, 79, 0.42)')" style="background-color: #2D6A4F;"></button>
+                    <button class="botao_cor_pasta" type="button" data-cor-fundo="rgba(22, 19, 28, 0.78)" onclick="SelecionarCorFundoPasta('rgba(22, 19, 28, 0.78)')" style="background-color: #16131C;"></button>
+                </div>
+            </div>
+
+            <div class="painel_selecionar_cores_tela_fundo_pasta">
+                <span class="cor_texto_pastas">Cor da letra</span>
+                <div class="paleta_cores_texto_pastas">
+                    <button class="botao_cor_texto" type="button" data-cor-texto="#FFFFFF" onclick="SelecionarCorTextoPasta('#FFFFFF')" style="background-color: #FFFFFF;"></button>
+                    <button class="botao_cor_texto" type="button" data-cor-texto="#E2C6FF" onclick="SelecionarCorTextoPasta('#E2C6FF')" style="background-color: #E2C6FF;"></button>
+                    <button class="botao_cor_texto" type="button" data-cor-texto="#FFD1DC" onclick="SelecionarCorTextoPasta('#FFD1DC')" style="background-color: #FFD1DC;"></button>
+                    <button class="botao_cor_texto" type="button" data-cor-texto="#FFE8A3" onclick="SelecionarCorTextoPasta('#FFE8A3')" style="background-color: #FFE8A3;"></button>
+                    <button class="botao_cor_texto" type="button" data-cor-texto="#BAF7D0" onclick="SelecionarCorTextoPasta('#BAF7D0')" style="background-color: #BAF7D0;"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="painel_seguranca_e_restauracao">
+            <button class="mudar_senha_tela_configuracoes" type="button" onclick="AbrirDialogSeguranca()">
+                <span class="titulo__painel_mudar_senha">Segurança</span>
+                <div class="painel_cadeado_emogi">
+                    <span class="cadeado_emogi">🔒</span>
+                    <div class="painel_alterar_senha_texto">
+                        <span class="alterar_senha_texto">Alterar Senha</span>
+                        <span class="alterar_senha_texto_2">Atualize sua senha de acesso</span>
+                    </div>
+                </div>
+            </button>
+
+            <button class="restaurar_persoalizacao_painel" type="button" onclick="AbrirDialogRestaurarPadroes()">
+                <span class="titulo__painel_restaurar_padroes">Restaurar Padrões</span>
+                <div class="painel_restaurar_padroes_emogi">
+                    <span class="voltar_emogi_restaurar_padores">🔄</span>
+                    <div class="painel_restaurar_padroes_texto">
+                        <span class="texto_restaurar_padroes">Restaurar</span>
+                        <span class="texto_restaurar_padroes_2">Voltar ao visual original</span>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <button class="salvar_alteracoes" type="button" onclick="AbrirDialogSalvarAlteracoes()">
+            <span class="salvar_alteracoes_texto">Salvar alterações</span>
+        </button>
+    </section>
+
+    <!-- ==========================================
+         6. MODELOS E DIALOGS GERAIS
+         ========================================== -->
     <div class="tela modelo_pasta">
-        <button class="pasta_botao" onclick="AbrirPasta(this.dataset.id, this.dataset.secao)">
+        <button class="pasta_botao" type="button">
             <span class="pasta_nome">📁 Pasta sem nome ➡</span>
         </button>
     </div>
 
-    <!-- JANELA DE CRIAÇÃO DA PASTA -->
+    <!-- Dialog: Criar Nova Pasta -->
     <dialog class="janela_criar_pasta" id="dialog_criar_pasta">
         <div class="dialog_conteudo">
-            <button class="fechar_criar_pasta" type="button" onclick="FecharDialogCriarPasta()" aria-label="Fechar">
-                ✖
-            </button>
-
+            <button class="fechar_criar_pasta" type="button" onclick="FecharDialogCriarPasta()" aria-label="Fechar">✖</button>
             <h3 class="titulo_criar_pasta">Criar nova pasta 📁</h3>
             <p class="texto_criar_pasta">Escolha um nome para sua nova pasta!</p>
-
             <div class="campo_nome_pasta">
                 <label for="nome_nova_pasta">Nome da pasta</label>
-                <input
-                    type="text"
-                    id="nome_nova_pasta"
-                    placeholder="Digite o nome da pasta"
-                    maxlength="40"
-                >
+                <input type="text" id="nome_nova_pasta" placeholder="Digite o nome da pasta" maxlength="40">
             </div>
-
             <div class="dialog_acoes">
-                <button class="cancelar_criar_pasta" type="button" onclick="FecharDialogCriarPasta()">
-                    Cancelar
-                </button>
-                <button class="confirmar_criar_pasta" type="button" onclick="ConfirmarCriacaoPasta()">
-                    Criar pasta
-                </button>
+                <button class="cancelar_criar_pasta" type="button" onclick="FecharDialogCriarPasta()">Cancelar</button>
+                <button class="confirmar_criar_pasta" type="button" onclick="ConfirmarCriacaoPasta()">Criar pasta</button>
             </div>
         </div>
     </dialog>
 
+    <!-- Dialog: Adicionar / Editar Item na Pasta (Autocuidado, Filmes, Livros, Memórias, Compras) -->
+    <dialog class="janela_criar_pasta" id="dialog_item_lista">
+        <div class="dialog_conteudo">
+            <button class="fechar_criar_pasta" type="button" id="btn_fechar_dialog_item" aria-label="Fechar">✖</button>
+            <h3 class="titulo_criar_pasta" id="titulo_dialog_item">Adicionar item</h3>
+            <p class="texto_criar_pasta" id="subtitulo_dialog_item">Defina um nome para registrar na sua lista.</p>
+            <div class="campo_nome_pasta">
+                <label for="input_nome_item_lista">Definir nome</label>
+                <input type="text" id="input_nome_item_lista" placeholder="Digite aqui..." maxlength="120">
+            </div>
+            <div class="dialog_acoes">
+                <button class="cancelar_criar_pasta" type="button" id="btn_cancelar_dialog_item">Cancelar</button>
+                <button class="confirmar_criar_pasta" type="button" id="btn_salvar_dialog_item">Salvar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Dialog: Excluir Pasta -->
+    <dialog class="janela_confirmar_exclusao" id="dialog_excluir_pasta">
+        <div class="dialog_conteudo_exclusao">
+            <h3 class="titulo_excluir_pasta">Deseja excluir a pasta?</h3>
+            <p class="subtitulo_excluir_pasta" id="nome_pasta_excluir"></p>
+            <div class="acoes_excluir_pasta">
+                <button class="btn_nao_excluir" type="button" id="btn_nao_excluir">Não</button>
+                <button class="btn_sim_excluir" type="button" id="btn_sim_excluir">Sim</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Dialogs de Perfil, Cabelos e Configurações -->
+    <dialog id="dialog_editar_bloco_cabelo" class="dialog_perfil">
+        <form class="dialog_perfil_box" id="form_editar_bloco_cabelo">
+            <h3 class="dialog_perfil_titulo">Alterar nome do bloco</h3>
+            <p class="dialog_perfil_texto">Escolha um novo nome para este bloco da pasta.</p>
+            <input type="text" id="input_dialog_nome_bloco_cabelo" class="input_dialog_config" placeholder="Digite o nome do bloco..." maxlength="45" required>
+            <div class="dialog_perfil_acoes">
+                <button type="button" id="btn_cancelar_nome_bloco_cabelo" class="btn_dialog_cancelar_vermelho">Cancelar</button>
+                <button type="submit" id="btn_confirmar_nome_bloco_cabelo" class="btn_dialog_confirmar_verde">Alterar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_sair_conta">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Deseja sair da conta?</h3>
+            <p class="dialog_perfil_texto">Você será levado para a tela de login.</p>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_nao" type="button" id="btn_nao_sair_conta">Não</button>
+                <button class="btn_dialog_sim_vermelho" type="button" id="btn_sim_sair_conta">Sim</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_trocar_conta">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Trocar de conta</h3>
+            <p class="dialog_perfil_texto">Escolha uma das contas salvas:</p>
+            <div class="lista_contas_salvas" id="lista_contas_salvas"></div>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_nao" type="button" id="btn_fechar_trocar_conta">Cancelar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_origem_foto">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Alterar foto</h3>
+            <p class="dialog_perfil_texto">Como deseja escolher sua foto?</p>
+            <div class="opcoes_foto_coluna">
+                <button class="btn_opcao_foto" type="button" id="btn_escolher_galeria">Escolher da galeria</button>
+                <button class="btn_opcao_foto" type="button" id="btn_escolher_avatar">Escolher avatar</button>
+                <button class="btn_dialog_nao" type="button" id="btn_cancelar_origem_foto">Cancelar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_lista_avatares">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Escolher avatar</h3>
+            <p class="dialog_perfil_texto">Selecione um avatar salvo:</p>
+            <div class="grade_avatares_salvos" id="grade_avatares_salvos"></div>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_nao" type="button" id="btn_voltar_origem_foto">Voltar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_alterar_senha">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Alterar senha</h3>
+            <div class="campos_senha_coluna">
+                <input class="input_dialog_config" type="text" id="input_login_senha" placeholder="Login" autocomplete="username">
+                <input class="input_dialog_config" type="password" id="input_nova_senha" placeholder="Nova senha" autocomplete="new-password">
+                <input class="input_dialog_config" type="password" id="input_confirmar_nova_senha" placeholder="Confirmar nova senha" autocomplete="new-password">
+            </div>
+            <span class="mensagem_erro_dialog" id="erro_alterar_senha"></span>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_cancelar_vermelho" type="button" id="btn_cancelar_senha">Cancelar</button>
+                <button class="btn_dialog_confirmar_verde" type="button" id="btn_confirmar_mudar_senha">Mudar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_restaurar_padroes">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Tem certeza?</h3>
+            <p class="texto_pequeno_restaurar">Isso irá restaurar o aplicativo às personalizações iniciais.</p>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_cancelar_vermelho" type="button" id="btn_cancelar_restaurar">Cancelar</button>
+                <button class="btn_dialog_confirmar_verde" type="button" id="btn_confirmar_restaurar">Restaurar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="dialog_perfil" id="dialog_salvar_alteracoes">
+        <div class="dialog_perfil_box">
+            <h3 class="dialog_perfil_titulo">Confirma salvar alterações?</h3>
+            <p class="dialog_perfil_texto">Essa mudança irá definir o visual selecionado no app.</p>
+            <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_cancelar_vermelho" type="button" id="btn_nao_salvar_alteracoes">Não</button>
+                <button class="btn_dialog_confirmar_verde" type="button" id="btn_sim_salvar_alteracoes">Sim</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./script.js" defer></script>
+    
 </body>
 </html>

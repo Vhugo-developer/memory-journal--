@@ -1,0 +1,23 @@
+{
+    "name": "Meu Diário de Memórias",
+    "short_name": "Diário",
+    "description": "Meu diário pessoal de memórias, histórias, listas, finanças e calendário.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#231437",
+    "theme_color": "#231437",
+    "icons": [
+      {
+        "src": "img/00e6b05f-f115-4129-bbbb-f17fcaf8e993.webp",
+        "sizes": "192x192",
+        "type": "image/webp"
+      },
+      {
+        "src": "img/00e6b05f-f115-4129-bbbb-f17fcaf8e993.webp",
+        "sizes": "512x512",
+        "type": "image/webp"
+      }
+    ]
+  }

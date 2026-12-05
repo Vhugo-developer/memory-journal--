@@ -1,6 +1,16 @@
-/* ==============================
-   CONFIGURAÇÕES GERAIS
-============================== */
+/* ==========================================================================
+   1. RESET E VARIÁVEIS GLOBAIS
+   ========================================================================== */
+:root {
+    --cor-fundo-base: #D6B8D0;
+    --vidro-escuro: rgba(35, 20, 55, 0.36);
+    --vidro-medio: rgba(42, 23, 66, 0.38);
+    --vidro-hover: rgba(65, 36, 102, 0.56);
+    --vidro-dialog: rgba(35, 20, 55, 0.92);
+    --borda-suave: rgba(255, 255, 255, 0.72);
+    --sombra-texto: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -9,45 +19,71 @@
 
 body {
     font-family: 'Lucida Sans', 'Segoe UI', Arial, sans-serif;
-    background-color: #D6B8D0;
+    background-color: var(--cor-fundo-base);
+    color: #ffffff;
     height: 100dvh;
     overflow: hidden;
     display: flex;
     justify-content: center;
 }
 
-/* ========================================
-   CONTROLE DE TELAS (GERAL)
-======================================== */
+/* ==========================================================================
+   2. CONTROLE DE TELAS E FUNDOS TEMÁTICOS
+   ========================================================================== */
 .tela {
     display: none;
     width: 100%;
-    max-width: 600px; /* Mantém proporção agradável no PC sem esticar demais */
+    max-width: 600px;
     height: 100dvh;
 }
 
-/* ==============================
-   TELA INICIAL (CONTAINER)
-============================== */
+.tela.tela_ativa {
+    display: flex;
+    flex-direction: column;
+}
+
 .tela_inicial {
-    display: flex; /* Começa visível */
     position: relative;
     padding: 20px;
-
-    background-image: url("../img/tela_inicial.webp");
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-    background-color: #D6B8D0;
-
-    flex-direction: column;
+    background: var(--cor-fundo-base) url("../img/tela_inicial.webp") center bottom / cover no-repeat;
     overflow: hidden;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
 }
 
-/* ==============================
-   BARRA SUPERIOR (PERFIL E CONFIG)
-============================== */
+.painel_fundo_secoes,
+.painel_fundo_caderno {
+    width: 100%;
+    height: 100dvh;
+    padding: 18px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+    background-color: var(--cor-fundo-base);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Fundos específicos por seção */
+.tela_fundo_historias,
+.painel_fundo_caderno {
+    background-image: url("../img/tela_historias.webp");
+}
+.tela_fundo_memorias    { background-image: url("../img/tela_memorias.webp"); }
+.tela_fundo_livros      { background-image: url("../img/tela_livros.webp"); }
+.tela_fundo_filmes      { background-image: url("../img/tela_filmes.webp"); }
+.tela_fundo_compras     { background-image: url("../img/tela_compras.webp"); }
+.tela_fundo_autocuidado { background-image: url("../img/tela_autocuidado.webp"); }
+.tela_fundo_cabelos     { background-image: url("../img/tela_cabelos.webp"); }
+.tela_fundo_financas    { background-image: url("../img/fundo_financas.webp"); }
+.tela_fundo_calendario  { background-image: url("../img/calendario.webp"); }
+
+/* ==========================================================================
+   3. TELA INICIAL (TOPO E GRADE DE BOTÕES)
+   ========================================================================== */
 .topo_barra {
     display: flex;
     justify-content: space-between;
@@ -57,56 +93,65 @@ body {
     z-index: 10;
 }
 
-.btn_perfil {
+.btn_perfil,
+.btn_config {
     display: flex;
     align-items: center;
+    justify-content: center;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: inherit;
+    text-shadow: var(--sombra-texto);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn_perfil {
     gap: 10px;
     padding: 8px 18px 8px 10px;
-
-    background: rgba(35, 20, 55, 0.28);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 50px;
-
-    color: white;
     font-size: 14px;
-    font-family: inherit;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn_config {
+    width: 50px;
+    height: 50px;
+}
+
+.btn_perfil:hover,
+.btn_config:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px) scale(1.03);
 }
 
 .perfil_icone {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 34px;
     height: 34px;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 50%;
-    font-size: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
-.btn_config {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-
-    background: rgba(35, 20, 55, 0.28);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 50%;
-
-    color: white;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease, background 0.2s ease;
+#foto_inicial_usuario {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
+
+.perfil_icone.com_foto #foto_inicial_usuario { display: block; }
+.perfil_icone.com_foto .icone_perfil_svg { display: none; }
 
 .icone_svg {
     width: 24px;
@@ -114,15 +159,6 @@ body {
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
 }
 
-.btn_perfil:hover,
-.btn_config:hover {
-    background: rgba(55, 30, 85, 0.45);
-    transform: scale(1.04);
-}
-
-/* ==============================
-   PAINEL CENTRAL E TÍTULOS
-============================== */
 .painel_principal {
     flex: 1;
     min-height: 0;
@@ -140,127 +176,77 @@ body {
 .nome_do_site {
     font-size: 24px;
     font-weight: bold;
-    color: white;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     margin-bottom: 8px;
 }
 
 .subtitulo_diario {
     font-size: 16px;
-    color: #fff;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    text-shadow: var(--sombra-texto);
 }
 
-/* ==============================
-   GRADE DE BOTÕES (COM ROLAGEM)
-============================== */
 .grade_botoes {
     display: grid;
     grid-template-columns: 1fr;
     gap: 14px;
-
     width: 100%;
     max-width: 440px;
     margin: 0 auto;
-    padding: 4px 4px 25px 4px;
-
+    padding: 4px 4px 25px;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 }
 
-.grade_botoes::-webkit-scrollbar {
-    display: none;
-}
+.grade_botoes::-webkit-scrollbar { display: none; }
 
-/* ==============================
-   ESTILO DOS BOTÕES DAS SEÇÕES
-============================== */
 .secao_botao {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-
     width: 100%;
-    height: 110px;
+    height: 105px;
     padding: 0 20px;
-
-    background: rgba(42, 23, 66, 0.22);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(42, 23, 66, 0.3);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 24px;
-
-    color: white;
-    font-size: 21px;
+    color: #ffffff;
+    font-size: 20px;
     font-family: inherit;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-
+    text-shadow: var(--sombra-texto);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .secao_botao:hover {
-    background: rgba(65, 36, 102, 0.42);
-    border-color: rgba(255, 255, 255, 0.85);
+    background: var(--vidro-hover);
+    border-color: #ffffff;
     transform: translateY(-2px);
 }
 
-.secao_botao:active {
-    transform: scale(0.98);
-}
+.secao_botao:active { transform: scale(0.98); }
 
-.secao_botao.criar_novo {
-    background: rgba(118, 66, 168, 0.25);
-    border-style: dashed;
-}
-
-/* ========================================
-   PAINEL PRINCIPAL DAS SEÇÕES
-======================================== */
-.painel_fundo_secoes {
-    background-image: url("../img/img_fundo_criacao_pastas.webp");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-color: #D6B8D0;
-
-    width: 100%;
-    height: 100dvh;
-    padding: 18px 16px 20px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-
-    overflow: hidden;
-    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
-}
-
-/* ========================================
-   MENU SUPERIOR (VOLTAR, TÍTULO E DESCRIÇÃO)
-======================================== */
+/* ==========================================================================
+   4. CABEÇALHOS DAS SEÇÕES E PASTAS
+   ========================================================================== */
 .menu_topo_criacao_pastas {
     width: 100%;
     flex-shrink: 0;
-
     display: flex;
     flex-direction: column;
-    gap: 12px;
-
-    background: rgba(35, 20, 55, 0.25);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    gap: 10px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
     border-radius: 24px;
     padding: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
 }
 
 .botao_voltar_menu_secao {
@@ -271,220 +257,418 @@ body {
     gap: 8px;
 }
 
-/* ========================================
-   BOTÃO DE VOLTAR (COM SVG)
-======================================== */
-.retornar_criacao_pastas, .retornar_tela_perfil, .retornar_tela_configuracoes {
+.retornar_criacao_pastas,
+.retornar_tela_perfil,
+.retornar_tela_configuracoes {
     grid-column: 1;
     justify-self: start;
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     white-space: nowrap;
-
     padding: 0 14px;
     height: 40px;
-
-    background: rgba(35, 20, 55, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(35, 20, 55, 0.48);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 50px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-
-    color: white;
+    color: #ffffff;
     font-family: inherit;
+    font-weight: bold;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.retornar_criacao_pastas:hover, .retornar_tela_perfil:hover, .retornar_tela_configuracoes:hover {
-    background: rgba(55, 30, 85, 0.6);
-    transform: scale(1.04);
+.retornar_criacao_pastas:hover,
+.retornar_tela_perfil:hover,
+.retornar_tela_configuracoes:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px);
 }
 
 .icone_voltar_svg {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
 }
 
 .retorno_icone {
-    color: white;
     font-size: 14px;
-    font-weight: bold;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    text-shadow: var(--sombra-texto);
 }
 
-/* ========================================
-   TÍTULO E DESCRIÇÃO DA SEÇÃO
-======================================== */
 .titulo_secao {
     grid-column: 2;
     justify-self: center;
-
     padding: 8px 16px;
     border-radius: 20px;
-
-    background: rgba(35, 20, 55, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-
-    color: white;
-    font-size: 18px;
+    background: rgba(35, 20, 55, 0.48);
+    border: 1.5px solid var(--borda-suave);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    font-size: 17px;
     font-weight: bold;
     text-align: center;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    text-shadow: var(--sombra-texto);
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .descricao_secao {
-    color: white;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.4;
     text-align: center;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    text-shadow: var(--sombra-texto);
     padding: 0 6px;
 }
 
-/* ========================================
-   PAINEL ONDE AS PASTAS APARECEM
-======================================== */
 .painel_pastas_secao_pastas {
     flex: 1;
     min-height: 0;
     width: 100%;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-
-    background: rgba(42, 23, 66, 0.22);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 32px;
-    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.15), 0 4px 15px rgba(0, 0, 0, 0.2);
-
-    padding: 18px 14px;
+    background: rgba(42, 23, 66, 0.28);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 28px;
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.22);
+    padding: 16px 14px;
     overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 }
 
-.painel_pastas_secao_pastas::-webkit-scrollbar {
-    display: none;
-}
+.painel_pastas_secao_pastas::-webkit-scrollbar { display: none; }
 
-/* ========================================
-   BOTÕES DAS PASTAS CRIADAS
-======================================== */
-.modelo_pasta {
-    display: none !important;
-}
+.modelo_pasta { display: none !important; }
 
 .pasta_botao {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
+    justify-content: center;
     width: 100%;
-    min-height: 68px;
+    min-height: 66px;
     padding: 14px 20px;
-
-    background: rgba(42, 23, 66, 0.35);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(42, 23, 66, 0.46);
+    backdrop-filter: blur(3px);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 20px;
-
-    color: white;
-    font-size: 18px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
     font-family: inherit;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-
+    text-shadow: var(--sombra-texto);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     cursor: pointer;
     transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .pasta_botao:hover {
-    background: rgba(65, 36, 102, 0.55);
-    border-color: rgba(255, 255, 255, 0.85);
+    background: var(--vidro-hover);
+    border-color: #ffffff;
     transform: translateY(-2px);
 }
 
-.pasta_nome {
-    width: 100%;
-    text-align: center;
-    word-break: break-word;
+.pasta_botao.pressionando_pasta {
+    transform: scale(0.96);
+    opacity: 0.85;
 }
 
-/* ========================================
-   BOTÃO DE CRIAR PASTAS (IMAGEM MÁGICA)
-======================================== */
 .criacao_pastas {
-    background-image: url("../img/Cabeçalho Mágico para Criar Pasta.png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: transparent;
-
+    background: transparent url("../img/Cabeçalho Mágico para Criar Pasta.png") center / cover no-repeat;
     width: 100%;
     max-width: 380px;
-    height: 82px;
+    height: 80px;
     flex-shrink: 0;
-
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
     border-radius: 24px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .criacao_pastas:hover {
-    transform: scale(1.03);
-    box-shadow: 0 6px 20px rgba(214, 184, 208, 0.5);
+    border-color: #ffffff;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(214, 184, 208, 0.55);
 }
 
-.criacao_pastas:active {
-    transform: scale(0.98);
+/* ==========================================================================
+   5. TELA INTERNA DE CHECKLIST (AUTOCUIDADO, FILMES, LIVROS, MEMÓRIAS, COMPRAS)
+   ========================================================================== */
+.lista_itens_area_rolavel {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: rgba(35, 20, 55, 0.3);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 28px;
+    padding: 16px 14px;
+    overflow-y: auto;
+    scrollbar-width: none;
 }
 
-/* ========================================
-   MODAL / JANELA DE CRIAÇÃO DE PASTA
-======================================== */
-.janela_criar_pasta {
+.lista_itens_area_rolavel::-webkit-scrollbar { display: none; }
+
+.lista_itens_container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.lista_vazia_aviso {
+    text-align: center;
+    padding: 36px 16px;
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: var(--sombra-texto);
+}
+
+.card_item_checklist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 18px;
+    background: rgba(42, 23, 66, 0.52);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.card_item_checklist:hover {
+    background: rgba(58, 32, 92, 0.68);
+    border-color: #ffffff;
+}
+
+.card_item_checklist.concluido {
+    background: rgba(28, 16, 44, 0.45);
+    border-color: rgba(134, 239, 172, 0.65);
+}
+
+.bolinha_check_item {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.bolinha_check_item:hover {
+    transform: scale(1.08);
+    border-color: #86efac;
+}
+
+.card_item_checklist.concluido .bolinha_check_item {
+    background: rgba(34, 197, 94, 0.78);
+    border-color: #86efac;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.55);
+}
+
+.texto_item_checklist {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #ffffff;
+    text-shadow: var(--sombra-texto);
+    word-break: break-word;
+    cursor: pointer;
+}
+
+.card_item_checklist.concluido .texto_item_checklist {
+    text-decoration: line-through;
+    opacity: 0.68;
+}
+
+.acoes_item_checklist {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.btn_editar_item,
+.btn_excluir_item {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn_editar_item:hover {
+    background: rgba(168, 85, 247, 0.45);
+    border-color: #ffffff;
+    transform: scale(1.06);
+}
+
+.btn_excluir_item:hover {
+    background: rgba(220, 38, 38, 0.45);
+    border-color: #fca5a5;
+    transform: scale(1.06);
+}
+
+.rodape_adicionar_item {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. TELA INTERNA DE MINHAS HISTÓRIAS (CADERNO HARMONIZADO)
+   ========================================================================== */
+.painel_caderno {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(35, 20, 55, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 26px;
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.25);
+    padding: 16px 14px;
+    overflow: hidden;
+}
+
+.cabecalho_caderno {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.42);
+}
+
+.descricao_caderno {
+    color: #ffffff;
+    font-size: 13.5px;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: var(--sombra-texto);
+}
+
+.status_salvamento_caderno {
+    font-size: 11px;
+    color: #ffffff;
+    background: rgba(168, 85, 247, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    padding: 2px 12px;
+}
+
+.area_escrita_caderno {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    color: #ffffff;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 2px 12px rgba(18, 8, 32, 0.35);
+    outline: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 32px;
+    padding: 8px 16px 14px;
+    resize: none;
+    overflow-y: auto;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+
+    /* Fundo translúcido lilás/roxo pautado que combina com a estética do app */
+    background-color: rgba(38, 21, 61, 0.55);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(255, 255, 255, 0.16) 31px,
+        rgba(255, 255, 255, 0.16) 32px
+    );
+    background-attachment: local;
+}
+
+.area_escrita_caderno::placeholder {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.area_escrita_caderno:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.35), inset 0 2px 12px rgba(18, 8, 32, 0.45);
+}
+
+.area_escrita_caderno::-webkit-scrollbar { width: 6px; }
+.area_escrita_caderno::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   7. DIALOGS E BOTÕES PADRONIZADOS (VERDE / VERMELHO)
+   ========================================================================== */
+dialog,
+.janela_criar_pasta,
+.dialog_perfil,
+.janela_confirmar_exclusao {
     margin: auto;
     width: min(380px, calc(100% - 32px));
     padding: 24px 20px;
-
-    background: rgba(35, 20, 55, 0.88);
+    background: var(--vidro-dialog);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 28px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-
-    color: white;
+    color: #ffffff;
     font-family: inherit;
 }
 
-.janela_criar_pasta::backdrop {
+dialog::backdrop {
     background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(2px);
 }
 
-.dialog_conteudo {
+.dialog_conteudo,
+.dialog_perfil_box,
+.dialog_conteudo_exclusao {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    align-items: center;
     text-align: center;
+    gap: 12px;
 }
 
 .fechar_criar_pasta {
@@ -494,22 +678,33 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
     font-size: 14px;
     cursor: pointer;
 }
 
-.titulo_criar_pasta {
-    font-size: 20px;
+.titulo_criar_pasta,
+.dialog_perfil_titulo,
+.titulo_excluir_pasta {
+    font-size: 19px;
     font-weight: bold;
-    margin-top: 6px;
+    margin-top: 4px;
 }
 
-.texto_criar_pasta {
-    font-size: 14px;
-    color: #f0e4f5;
+.texto_criar_pasta,
+.dialog_perfil_texto,
+.subtitulo_excluir_pasta {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.88);
+    word-break: break-word;
+}
+
+.texto_pequeno_restaurar {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .campo_nome_pasta {
@@ -517,6 +712,7 @@ body {
     flex-direction: column;
     text-align: left;
     gap: 6px;
+    width: 100%;
 }
 
 .campo_nome_pasta label {
@@ -525,94 +721,313 @@ body {
     padding-left: 4px;
 }
 
-.campo_nome_pasta input {
+.campo_nome_pasta input,
+.input_dialog_config {
     width: 100%;
     padding: 12px 14px;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
     font-size: 15px;
     font-family: inherit;
     outline: none;
 }
 
-.campo_nome_pasta input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+.campo_nome_pasta input::placeholder,
+.input_dialog_config::placeholder {
+    color: rgba(255, 255, 255, 0.65);
 }
 
-.campo_nome_pasta input:focus {
-    border-color: #D6B8D0;
+.campo_nome_pasta input:focus,
+.input_dialog_config:focus {
+    border-color: #ffffff;
     background: rgba(255, 255, 255, 0.22);
 }
 
-.dialog_acoes {
+.campos_senha_coluna,
+.opcoes_foto_coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.mensagem_erro_dialog {
+    min-height: 16px;
+    font-size: 12px;
+    color: #fca5a5;
+}
+
+.dialog_acoes,
+.dialog_perfil_acoes,
+.acoes_excluir_pasta {
     display: flex;
     gap: 10px;
+    width: 100%;
     margin-top: 6px;
 }
 
 .confirmar_criar_pasta,
-.cancelar_criar_pasta {
+.cancelar_criar_pasta,
+.btn_dialog_nao,
+.btn_dialog_sim_vermelho,
+.btn_opcao_foto,
+.btn_nao_excluir,
+.btn_sim_excluir,
+.btn_dialog_confirmar_verde,
+.btn_dialog_cancelar_vermelho {
     flex: 1;
-    padding: 12px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    font-size: 15px;
+    padding: 11px 14px;
+    border-radius: 15px;
+    font-size: 14px;
     font-weight: bold;
     font-family: inherit;
-    color: white;
+    color: #ffffff;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.confirmar_criar_pasta {
-    background: rgba(138, 79, 194, 0.75);
+/* Botões Verdes (Confirmar / Salvar) */
+.confirmar_criar_pasta,
+.btn_dialog_confirmar_verde,
+.btn_dialog_sim_vermelho,
+.btn_sim_excluir {
+    background-color: rgba(34, 197, 94, 0.28);
+    border: 1.5px solid rgba(134, 239, 172, 0.85);
 }
 
-.confirmar_criar_pasta:hover {
-    background: rgba(158, 95, 218, 0.95);
+.confirmar_criar_pasta:hover,
+.btn_dialog_confirmar_verde:hover,
+.btn_dialog_sim_vermelho:hover,
+.btn_sim_excluir:hover {
+    background-color: rgba(34, 197, 94, 0.42);
+    border-color: #ffffff;
+    transform: translateY(-2px);
 }
 
-.cancelar_criar_pasta {
-    background: rgba(255, 255, 255, 0.15);
+/* Botões Vermelhos (Cancelar / Não) */
+.cancelar_criar_pasta,
+.btn_dialog_cancelar_vermelho,
+.btn_dialog_nao,
+.btn_nao_excluir {
+    background-color: rgba(220, 38, 38, 0.28);
+    border: 1.5px solid rgba(252, 165, 165, 0.85);
 }
 
-.cancelar_criar_pasta:hover {
-    background: rgba(255, 255, 255, 0.25);
+.cancelar_criar_pasta:hover,
+.btn_dialog_cancelar_vermelho:hover,
+.btn_dialog_nao:hover,
+.btn_nao_excluir:hover {
+    background-color: rgba(220, 38, 38, 0.42);
+    border-color: #ffffff;
+    transform: translateY(-2px);
 }
 
-/* ==============================
-   TELA PERFIL
-============================== */
-.tela_perfil {
-    background-image: url("../img/foto_fundo_perfil.webp");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    background-color: #D6B8D0;
+.btn_opcao_foto {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+}
 
+/* ==========================================================================
+   8. TELAS DE ACESSO (LOGIN / CADASTRO / RECUPERAÇÃO)
+   ========================================================================== */
+.tela_login,
+.tela_cadastro,
+.tela_recuperacao {
+    padding: 18px 16px 24px;
+    justify-content: center;
+    gap: 16px;
+    overflow-y: auto;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+    background: var(--cor-fundo-base) url("../img/00e6b05f-f115-4129-bbbb-f17fcaf8e993.webp") center bottom / cover no-repeat;
+}
+
+.menu_topo_login {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 24px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid var(--borda-suave);
+    text-align: center;
+}
+
+.titulo_diario_login {
+    font-size: 22px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.painel_login,
+.painel_recuperacao_senha > div {
+    width: 100%;
+    padding: 20px 18px;
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 14px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(6px);
+    border: 1.5px solid var(--borda-suave);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
 
+.painel_recuperacao_senha > div[hidden] { display: none; }
+
+.titulo_painel_login,
+.titulo_recuperacao_senha,
+.titulo_nova_senha,
+.titulo_senha_validada {
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: var(--sombra-texto);
+}
+
+.texto_painel_login,
+.texto_recuperacao_senha,
+.texto_nova_senha,
+.texto_senha_validada {
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: var(--sombra-texto);
+}
+
+.campo_login,
+.campo_senha_login,
+.campo_identificacao_recuperacao,
+.campo_nova_senha,
+.campo_confirmar_senha {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tela_login label,
+.tela_cadastro label,
+.tela_recuperacao label {
+    font-size: 13px;
+    font-weight: 700;
+    padding-left: 4px;
+    text-shadow: var(--sombra-texto);
+}
+
+.tela_login input,
+.tela_cadastro input,
+.tela_recuperacao input {
     width: 100%;
-    max-width: 600px;
-    height: 100dvh;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+}
+
+.tela_login input:focus,
+.tela_cadastro input:focus,
+.tela_recuperacao input:focus {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.mensagem_erro_acesso {
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    color: #fca5a5;
+    text-shadow: var(--sombra-texto);
+}
+
+.esqueci_senha,
+.entrar_conta,
+.botao_criar_conta,
+.enviar_codigo_recuperacao,
+.voltar_login,
+.salvar_nova_senha,
+.ir_para_login {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(42, 23, 66, 0.45);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    text-shadow: var(--sombra-texto);
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.entrar_conta,
+.enviar_codigo_recuperacao,
+.salvar_nova_senha,
+.ir_para_login {
+    background-color: rgba(34, 197, 94, 0.26);
+    border-color: rgba(134, 239, 172, 0.82);
+}
+
+.esqueci_senha:hover,
+.entrar_conta:hover,
+.botao_criar_conta:hover,
+.enviar_codigo_recuperacao:hover,
+.voltar_login:hover,
+.salvar_nova_senha:hover,
+.ir_para_login:hover {
+    transform: translateY(-2px);
+    border-color: #ffffff;
+}
+
+.bloco_criar_conta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.texto_criar_conta { font-size: 13px; }
+
+.icone_senha_validada {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: rgba(34, 197, 94, 0.28);
+    border: 1.5px solid rgba(134, 239, 172, 0.88);
+}
+
+/* ==========================================================================
+   9. PERFIL, DADOS PESSOAIS E CONFIGURAÇÕES
+   ========================================================================== */
+.tela_perfil {
+    background: var(--cor-fundo-base) url("../img/foto_fundo_perfil.webp") center bottom / cover no-repeat;
+    justify-content: space-between;
     padding: 18px 16px 20px;
     overflow-y: auto;
-    overflow-x: hidden;
     box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
 }
 
-/* Topo com botão voltar e avatar */
-.painel_topo_tela_perfil {
+.painel_topo_tela_perfil,
+.painel_topo_perfil {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     gap: 10px;
-    flex-shrink: 0;
 }
 
 .barra_topo_perfil {
@@ -627,71 +1042,46 @@ body {
     justify-self: center;
     font-size: 20px;
     font-weight: bold;
-    color: white;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-}
-
-.painel_topo_perfil {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
 }
 
 .imagem_foto_perfil_tela_foto_perfil {
     position: relative;
-    width: 125px;
-    height: 125px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.65);
+    border: 2px solid rgba(255, 255, 255, 0.85);
     background: rgba(35, 20, 55, 0.45);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
 }
 
-.avatar_placeholder_svg {
-    width: 54px;
-    height: 54px;
-    color: rgba(255, 255, 255, 0.75);
-}
+.avatar_placeholder_svg { width: 52px; height: 52px; }
 
-.imagem_foto_perfil_tela_foto_perfil img {
+#foto_perfil_usuario {
+    display: none;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: none;
 }
+
+.imagem_foto_perfil_tela_foto_perfil.com_foto .avatar_placeholder_svg { display: none; }
 
 .alterar_foto_perfil {
-    background: rgba(35, 20, 55, 0.38);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(35, 20, 55, 0.48);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 50px;
-    color: white;
+    color: #ffffff;
     font-size: 13px;
     font-family: inherit;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     padding: 8px 18px;
     cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.alterar_foto_perfil:hover {
-    background: rgba(55, 30, 85, 0.6);
-    transform: scale(1.04);
-}
-
-/* Cards Centrais */
 .painel_central_tela_perfil {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -706,49 +1096,25 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
-    width: 100%;
-    min-height: 245px;
+    min-height: 240px;
     padding: 16px;
     gap: 14px;
-
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid var(--borda-suave);
     border-radius: 24px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-
-    color: white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    text-shadow: var(--sombra-texto);
 }
 
 .lista_dados_perfil {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     font-size: 14px;
 }
 
-.nome_usuario {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 2px;
-}
-
-.config_perfil {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.icone_config_pequeno {
-    width: 18px;
-    height: 18px;
-}
+.nome_usuario { font-size: 16px; font-weight: bold; }
+.config_perfil { font-size: 16px; font-weight: bold; text-align: center; }
 
 .acoes_conta_perfil {
     display: flex;
@@ -763,537 +1129,338 @@ body {
     width: 100%;
     padding: 12px 10px;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: rgba(214, 184, 208, 0.45);
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    color: white;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(214, 184, 208, 0.42);
+    color: #ffffff;
     font-size: 14px;
     font-weight: bold;
     font-family: inherit;
+    text-shadow: var(--sombra-texto);
     cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease;
 }
 
-.trocar_de_conta:hover,
-.sair_da_conta:hover,
-.alterar_dados_pessoais:hover {
-    background: rgba(214, 184, 208, 0.7);
-    transform: translateY(-2px);
-}
-
-/* Frase Inferior */
 .painel_baixo_tela_perfil {
     display: flex;
-    align-items: center;
     justify-content: center;
     width: 100%;
-    flex-shrink: 0;
 }
 
 .painel_texto_fofo_tela_perfil {
     padding: 8px 18px;
     border-radius: 50px;
-    background: rgba(35, 20, 55, 0.35);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    text-align: center;
-}
-
-.texto_fofo_tela_perfil {
+    background: var(--vidro-escuro);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
     font-size: 14px;
-    color: white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
-/* ========================================
-   AJUSTES PARA TELAS PEQUENAS
-======================================== */
-@media (max-width: 480px) {
-    .painel_central_tela_perfil {
-        grid-template-columns: 1fr; /* Empilha apenas em celulares bem estreitos */
-        gap: 12px;
-    }
-
-    .painel_esq_perfil,
-    .painel_dir_perfil {
-        min-height: auto;
-    }
-}
-
-@media (max-width: 400px) {
-    .tela_inicial {
-        padding: 15px;
-    }
-
-    .nome_do_site {
-        font-size: 20px;
-    }
-
-    .subtitulo_diario {
-        font-size: 14px;
-    }
-
-    .secao_botao {
-        height: 95px;
-        font-size: 18px;
-    }
-
-    .painel_fundo_secoes {
-        padding: 14px 12px 16px;
-        gap: 12px;
-    }
-
-    .retornar_criacao_pastas, .retornar_tela_configuracoes, .retornar_tela_perfil {
-        padding: 0 10px;
-        height: 36px;
-    }
-
-    .retorno_icone {
-        font-size: 12px;
-    }
-
-    .titulo_secao {
-        font-size: 15px;
-        padding: 6px 12px;
-    }
-
-    .descricao_secao {
-        font-size: 13px;
-    }
-
-    .criacao_pastas {
-        height: 70px;
-    }
-}
-
-/* ========================================
-   PERSONALIZACAO TELA CONFIGURACOES
-======================================== */
-* {
-    box-sizing: border-box;
-}
-
-.tela_configuracoes {
-    background-image: url(../img/tela_config_imagem_fundo.webp);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: bottom;
+.lista_contas_salvas {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    max-width: 600px;
-    min-height: 100dvh;
-    padding: 8px 6px 16px;
-    margin: 0 auto;
-    overflow-x: hidden;
+    max-height: 220px;
+    overflow-y: auto;
 }
 
-/* ========================================
-CABEÇALHO / BARRA SUPERIOR
-======================================== */
+.item_conta_salva {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 13px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.item_conta_salva.conta_ativa {
+    border-color: #86efac;
+    background: rgba(34, 197, 94, 0.24);
+}
+
+.item_conta_info { display: flex; flex-direction: column; gap: 2px; }
+.item_conta_nome { font-size: 14px; font-weight: bold; }
+.item_conta_email { font-size: 12px; opacity: 0.8; }
+
+.grade_avatares_salvos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.btn_avatar_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 8px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn_avatar_item img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Dados Pessoais */
+.tela_dados_pessoais {
+    background: var(--cor-fundo-base) url("../img/foto_fundo_perfil.webp") center bottom / cover no-repeat;
+    overflow-y: auto;
+}
+
+.painel_dados_pessoais_fundo {
+    padding: 20px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.menu_topo_dados_pessoais {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.titulo_dados_pessoais {
+    font-size: 22px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.form_dados_pessoais {
+    padding: 20px 18px;
+    border-radius: 26px;
+    background: rgba(35, 20, 55, 0.45);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--borda-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campo_dado_pessoal { display: flex; flex-direction: column; gap: 6px; }
+.campo_dado_pessoal label { font-size: 13.5px; font-weight: 700; }
+.campo_dado_pessoal input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    outline: none;
+}
+
+.linha_dupla_dados_pessoais {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mensagem_dados_pessoais { min-height: 18px; font-size: 13px; font-weight: bold; }
+.mensagem_dados_pessoais.erro { color: #fca5a5; }
+.acoes_dados_pessoais { display: flex; gap: 10px; }
+
+.btn_dp_cancelar,
+.btn_dp_salvar {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1.5px solid var(--borda-suave);
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn_dp_salvar { background: rgba(34, 197, 94, 0.28); }
+.btn_dp_cancelar { background: rgba(220, 38, 38, 0.28); }
+
+/* Configurações */
+.tela_configuracoes {
+    background: var(--cor-fundo-base) url("../img/tela_config_imagem_fundo.webp") bottom / cover no-repeat;
+    gap: 12px;
+    padding: 14px 12px 24px;
+    overflow-y: auto;
+}
 
 .menu_topo__configuracoes {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    min-height: 60px;
-    padding: 0 6px;
 }
 
-.retornar_tela_configuracoes {
-    grid-column: 1;
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
+.painel_titulo_config { grid-column: 2; text-align: center; }
+.titulo_topo_configuracoes { font-size: 22px; text-shadow: var(--sombra-texto); }
+.texto_menu_topo_config { font-size: 13.5px; text-shadow: var(--sombra-texto); }
 
-.painel_titulo_config {
-    grid-column: 2;
-    justify-self: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 0;
+.alterar_dados_pessoais_tela_configuracoes,
+.menu_tema_global,
+.personalizar_pastas,
+.mudar_senha_tela_configuracoes,
+.restaurar_persoalizacao_painel,
+.salvar_alteracoes {
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 18px;
+    color: #ffffff;
+    font-family: inherit;
+    text-shadow: var(--sombra-texto);
 }
-
-.titulo_topo_configuracoes {
-    margin: 0;
-    text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-    color: white;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-}
-
-.texto_menu_topo_config {
-    text-align: center;
-    color: white;
-    font-size: 14px;
-    line-height: 1.3;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-}
-
-/* ========================================
-PERFIL / DADOS PESSOAIS
-======================================== */
 
 .alterar_dados_pessoais_tela_configuracoes {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    width: 100%;
-    min-height: 86px;
-    padding: 10px 14px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    color: white;
-    text-align: left;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    padding: 12px 14px;
+    cursor: pointer;
 }
 
 .imagem_foto_perfil_tela_configuracoes {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    padding: 8px 10px;
+    border: 1.5px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 6px;
 }
 
-.painel_alterar_dados_pessoais {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
+#foto_config_usuario {
+    display: none;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-/* ========================================
-PAINEL TEMA GLOBAL (1 LINHA COM ROLAGEM LATERAL + EXPANSÍVEL)
-======================================== */
+.imagem_foto_perfil_tela_configuracoes.com_foto .avatar_placeholder_svg { display: none; }
+.painel_alterar_dados_pessoais { display: flex; flex-direction: column; flex: 1; text-align: left; }
 
-.menu_tema_global {
+.menu_tema_global,
+.personalizar_pastas {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 100%;
-    min-width: 0;
-    padding: 12px 14px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    color: white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-.cabecalho_temas_global {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
+    padding: 14px;
 }
 
 .grade_temas_configuracoes {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: stretch;
     gap: 10px;
-    width: 100%;
-    min-width: 0;
-    padding-bottom: 6px;
     overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    padding-bottom: 4px;
+    scrollbar-width: none;
 }
 
-.tema_1,
-.tema_2,
-.tema_3,
-.tema_4,
-.tema_5,
-.tema_6,
-.novo_tema {
+.grade_temas_configuracoes::-webkit-scrollbar { display: none; }
+
+.btn_selecao_config {
     flex: 0 0 84px;
-    width: 84px;
-    height: 112px;
+    height: 108px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 5px;
-    padding: 5px;
-    background-color: transparent;
-    color: white;
-    font-size: 12px;
-    font-family: inherit;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
-    border: transparent;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease;
-}
-
-.tema_1:hover,
-.tema_2:hover,
-.tema_3:hover,
-.tema_4:hover,
-.tema_5:hover,
-.tema_6:hover,
-.novo_tema:hover {
-    background: transparent;
-    transform: scale(1.04);
-}
-
-.tema_1_img,
-.tema_2_img,
-.tema_3_img,
-.tema_4_img,
-.tema_5_img,
-.tema_6_img,
-.novo_tema_img {
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-}
-
-.tema_1_texto,
-.tema_2_texto,
-.tema_3_texto,
-.tema_4_texto,
-.tema_5_texto,
-.tema_6_texto,
-.novo_tema_texto {
-    width: 100%;
-    color: white;
-    font-size: 12px;
-    font-family: inherit;
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Área expansível para criar mais temas depois */
-.expandir_criar_tema {
-    display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
-    background: rgba(35, 20, 55, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 10px;
-    color: white;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
     font-size: 12px;
+    font-family: inherit;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px;
     cursor: pointer;
 }
 
-.painel_criar_novo_tema {
-    display: none;
-    flex-direction: column;
-    gap: 8px;
+.tema_1_img, .tema_2_img, .tema_3_img, .tema_4_img, .tema_5_img {
     width: 100%;
-    min-width: 0;
-    padding: 10px;
-    background: rgba(20, 10, 35, 0.4);
-    border: 1px dashed rgba(255, 255, 255, 0.45);
+    flex: 1;
     border-radius: 12px;
-}
-
-.painel_criar_novo_tema.aberto {
-    display: flex;
-}
-
-/* ========================================
-ESCONDER BARRA DE ROLAGEM
-======================================== */
-.grade_temas_configuracoes {
-    scrollbar-width: none;      /* Firefox / padrão */
-    -ms-overflow-style: none;   /* Edge antigo */
-}
-
-.grade_temas_configuracoes::-webkit-scrollbar {
-    display: none;              /* Chrome, Safari e mobile WebKit */
-}
-
-
-/* ========================================
-IMAGENS TEMA GLOBAL
-======================================== */
-
-.tema_1_img {
-    background-image: url('/img/tela_secao_pastas.jpeg');
-    background-size: cover;
-    background-position: bottom;
-}
-
-.tema_2_img {
-    background-image: url('');
+    border: 1px solid rgba(255, 255, 255, 0.65);
     background-size: cover;
     background-position: center;
 }
 
-.tema_3_img {
-    background-image: url('');
-    background-size: cover;
-    background-position: center;
-}
-
-.tema_4_img {
-    background-image: url('');
-    background-size: cover;
-    background-position: center;
-}
-
-.tema_5_img {
-    background-image: url('');
-    background-size: cover;
-    background-position: center;
-}
-
-.tema_6_img {
-    background-image: url('');
-    background-size: cover;
-    background-position: center;
-}
-
-/* ========================================
-MODO NOTURNO
-======================================== */
+.tema_1_img { background-image: url('../img/tela_inicial.webp'); }
+.tema_2_img { background-color: #f9a8d4; }
+.tema_3_img { background-color: #86efac; }
+.tema_4_img { background-color: #fb923c; }
+.tema_5_img { background-color: #818cf8; }
 
 .modo_noturno_painel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .botao_modo_noturno {
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    flex-shrink: 0;
-    gap: 12px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    padding: 8px 14px;
-    color: white;
+    padding: 8px 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(35, 20, 55, 0.5);
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
 }
 
-/* ========================================
-PERSONALIZAR PASTAS
-======================================== */
-
-.personalizar_pastas {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    min-width: 0;
-    padding: 12px 14px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    font-size: 16px;
-    color: white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-.painel_selecionar_cores_tela_fundo_pasta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-    min-width: 0;
+.botao_modo_noturno.ativo {
+    background: rgba(126, 34, 206, 0.7);
+    border-color: #ffffff;
+    box-shadow: 0 0 12px rgba(192, 132, 252, 0.8);
 }
 
 .paleta_cores_fundo_pastas,
 .paleta_cores_texto_pastas {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 5px;
-    width: 100%;
-    min-width: 0;
+    gap: 8px;
 }
 
 .botao_cor_pasta,
 .botao_cor_texto {
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    flex: 0 0 auto;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 7px;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
     cursor: pointer;
 }
 
-/* ========================================
-SEGURANÇA E RESTAURAÇÃO
-======================================== */
+.selecionado_pendente {
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    transform: scale(1.06);
+}
 
 .painel_seguranca_e_restauracao {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 .mudar_senha_tela_configuracoes,
 .restaurar_persoalizacao_painel {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 8px;
-    width: 100%;
-    min-width: 0;
-    padding: 10px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 15px;
-    color: white;
+    padding: 12px;
     text-align: left;
-    overflow: hidden;
+    cursor: pointer;
 }
 
 .painel_cadeado_emogi,
@@ -1301,107 +1468,662 @@ SEGURANÇA E RESTAURAÇÃO
     display: flex;
     align-items: center;
     gap: 8px;
-    width: 100%;
-    min-width: 0;
 }
 
-.cadeado_emogi svg,
-.voltar_emogi_restaurar_padores svg {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-}
-
+.cadeado_emogi,
+.voltar_emogi_restaurar_padores { font-size: 24px; }
 .painel_alterar_senha_texto,
-.painel_restaurar_padroes_texto {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-    font-size: 13px;
-    color: white;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-}
-
-.painel_alterar_senha_texto span,
-.painel_restaurar_padroes_texto span {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
-
+.painel_restaurar_padroes_texto { display: flex; flex-direction: column; font-size: 13px; }
 .alterar_senha_texto_2,
-.texto_restaurar_padroes_2 {
-    font-size: 11px;
-    line-height: 1.25;
-}
-
-/* ========================================
-SALVAR ALTERAÇÕES
-======================================== */
+.texto_restaurar_padroes_2 { font-size: 11px; opacity: 0.82; }
 
 .salvar_alteracoes {
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    background: rgba(34, 197, 94, 0.28);
+    border-color: rgba(134, 239, 172, 0.85);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   10. CABELOS, FINANÇAS E CALENDÁRIO
+   ========================================================================== */
+.cab_area_rolavel {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
     display: flex;
     flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding-bottom: 16px;
+    scrollbar-width: none;
+}
+.cab_area_rolavel::-webkit-scrollbar { display: none; }
+.cab_lista_blocos { display: flex; flex-direction: column; gap: 14px; }
+
+.cab_bloco_retangulo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 14px;
+    border-radius: 24px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    border: 1.5px solid var(--borda-suave);
+}
+
+.cab_bloco_topo {
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    width: fit-content;
-    max-width: 100%;
-    margin: 4px auto 0;
-    padding: 10px 20px;
-    background: rgba(35, 20, 55, 0.3);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    justify-content: center;
+}
+
+.cab_bloco_titulo_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cab_btn_excluir_bloco {
+    position: absolute;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(42, 23, 66, 0.5);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.cab_bloco_anotacao {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    background: rgba(35, 20, 55, 0.35);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14.5px;
+    resize: vertical;
+    outline: none;
+}
+
+.cab_bloco_acoes { display: flex; gap: 10px; }
+.cab_btn_acao_bloco,
+.cab_btn_confirmar_link_bloco,
+.cab_btn_cancelar_link_bloco {
+    padding: 9px 15px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(42, 23, 66, 0.48);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cab_form_link_bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(35, 20, 55, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.cab_input_url_bloco {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    outline: none;
+}
+
+.cab_form_link_botoes { display: flex; gap: 8px; justify-content: flex-end; }
+.cab_bloco_midias { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+.cab_coluna_fotos { display: flex; flex-wrap: wrap; gap: 8px; }
+.cab_foto_card { position: relative; flex: 1 1 95px; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--borda-suave); }
+.cab_foto_img { display: block; width: 100%; height: 115px; object-fit: cover; }
+
+.cab_btn_remover_item,
+.cab_btn_remover_link {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--borda-suave);
+    background: rgba(220, 38, 38, 0.65);
+    color: #ffffff;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.cab_btn_remover_item { position: absolute; top: 6px; right: 6px; }
+.cab_coluna_links { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cab_link_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: rgba(42, 23, 66, 0.48);
+    border: 1px solid var(--borda-suave);
+}
+.cab_link_ancora { display: flex; align-items: center; gap: 8px; color: #ffffff; text-decoration: none; min-width: 0; flex: 1; }
+.cab_link_thumb_mini { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+.cab_link_texto_url { font-size: 12px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.cab_btn_criar_bloco {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(42, 23, 66, 0.52);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: var(--sombra-texto);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.cab_btn_criar_bloco:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Finanças e Calendário */
+.tela_fundo_financas,
+.tela_fundo_calendario {
+    padding: 18px 16px 32px;
+    gap: 14px;
+    overflow-y: auto;
+}
+
+.fin_topo_barra, .cal_topo_barra { display: flex; align-items: center; justify-content: space-between; }
+.fin_btn_voltar, .cal_btn_voltar {
+    padding: 9px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(35, 20, 55, 0.5);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.fin_titulo_ano, .cal_titulo_ano { font-size: 20px; font-weight: 700; text-shadow: var(--sombra-texto); }
+.fin_subtitulo_ano, .cal_subtitulo_ano { font-size: 13px; text-shadow: var(--sombra-texto); }
+.fin_lista_meses, .cal_lista_meses { display: flex; flex-direction: column; gap: 16px; }
+
+.fin_painel_mes, .cal_painel_mes {
+    padding: 18px 16px;
+    border-radius: 24px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(5px);
+    border: 1.5px solid var(--borda-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fin_mes_rotulo, .cal_nome_mes { font-size: 14px; font-weight: 800; }
+.fin_input_salario {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    outline: none;
+}
+.fin_resumo_linhas { padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.28); display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.fin_linha_resumo { display: flex; justify-content: space-between; }
+.fin_valor_sobra { font-weight: 700; color: #86efac; }
+.fin_valor_sobra.negativo { color: #fca5a5; }
+.fin_contas_topo { display: flex; justify-content: space-between; align-items: center; }
+.fin_btn_add_conta, .cal_btn_add_evento {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(42, 23, 66, 0.52);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.fin_form_nova_conta, .cal_form_evento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(20, 10, 35, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.fin_form_nova_conta[hidden], .cal_form_evento[hidden] { display: none; }
+.fin_form_nova_conta input, .cal_input_dia_evento, .cal_input_titulo_evento {
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    outline: none;
+}
+.fin_form_conta_botoes, .cal_form_botoes { display: flex; gap: 8px; }
+.fin_btn_salvar_conta, .fin_btn_cancelar_conta, .cal_btn_salvar_evento, .cal_btn_cancelar_evento {
+    flex: 1;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.fin_btn_salvar_conta, .cal_btn_salvar_evento { background: rgba(34, 197, 94, 0.28); }
+.fin_btn_cancelar_conta, .cal_btn_cancelar_evento { background: rgba(239, 68, 68, 0.28); }
+.fin_lista_contas, .cal_lista_eventos { display: flex; flex-direction: column; gap: 8px; }
+.fin_item_conta, .cal_item_evento {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
     border-radius: 15px;
-    color: white;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.fin_item_conta.paga .fin_conta_nome, .cal_item_evento.cumprido .cal_evento_titulo { text-decoration: line-through; opacity: 0.72; }
+.fin_btn_status { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.5); font-weight: 700; cursor: pointer; }
+.fin_btn_status.pago { background: rgba(34, 197, 94, 0.28); color: #dcfce7; }
+.fin_btn_status.pendente { background: rgba(245, 158, 11, 0.26); color: #fef3c7; }
+.fin_btn_remover_conta, .cal_btn_remover_evento {
+    width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(239, 68, 68, 0.28); color: #ffffff; cursor: pointer;
 }
 
-.salvar_alteracoes_texto {
-    font-size: 15px;
-    color: white;
+.cal_cabecalho_mes { display: flex; justify-content: space-between; align-items: center; }
+.cal_dia_selecionado_badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.cal_grade_semana, .cal_grade_dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+.cal_dia_semana { font-size: 11px; font-weight: 700; opacity: 0.85; }
+.cal_btn_dia {
+    position: relative; height: 35px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.1); color: #ffffff; font-weight: 700; cursor: pointer;
+}
+.cal_btn_dia.selecionado { background: rgba(34, 197, 94, 0.36); border-color: #86efac; }
+.cal_btn_dia.com_evento::after { content: ""; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #fde047; }
+.cal_form_linha_topo { display: flex; gap: 8px; }
+.cal_input_dia_evento { width: 76px; }
+.cal_input_titulo_evento { flex: 1; }
+.cal_evento_esquerda { display: flex; align-items: center; gap: 10px; }
+.cal_btn_cumprido { width: 25px; height: 25px; border-radius: 8px; border: 1.5px solid var(--borda-suave); background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: bold; cursor: pointer; }
+.cal_btn_cumprido.cumprido { background: rgba(34, 197, 94, 0.4); border-color: #86efac; }
+
+/* ==========================================================================
+   11. MODO NOTURNO E RESPONSIVIDADE
+   ========================================================================== */
+body.modo_noturno_ativo {
+    background-color: #12091d;
+}
+
+body.modo_noturno_ativo .menu_topo_criacao_pastas,
+body.modo_noturno_ativo .painel_pastas_secao_pastas,
+body.modo_noturno_ativo .lista_itens_area_rolavel,
+body.modo_noturno_ativo .painel_caderno,
+body.modo_noturno_ativo .painel_esq_perfil,
+body.modo_noturno_ativo .painel_dir_perfil,
+body.modo_noturno_ativo .alterar_dados_pessoais_tela_configuracoes,
+body.modo_noturno_ativo .menu_tema_global,
+body.modo_noturno_ativo .personalizar_pastas,
+body.modo_noturno_ativo .mudar_senha_tela_configuracoes,
+body.modo_noturno_ativo .restaurar_persoalizacao_painel,
+body.modo_noturno_ativo .cab_bloco_retangulo,
+body.modo_noturno_ativo .fin_painel_mes,
+body.modo_noturno_ativo .cal_painel_mes,
+body.modo_noturno_ativo .painel_login,
+body.modo_noturno_ativo .menu_topo_login {
+    background: rgba(16, 9, 28, 0.84);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+body.modo_noturno_ativo .area_escrita_caderno {
+    background-color: rgba(15, 8, 26, 0.86);
+}
+
+@media (max-width: 480px) {
+    .painel_central_tela_perfil,
+    .linha_dupla_dados_pessoais,
+    .cab_bloco_midias {
+        grid-template-columns: 1fr;
+    }
+
+    .painel_esq_perfil,
+    .painel_dir_perfil {
+        min-height: auto;
+    }
+}
+/* ==========================================================================
+   HOVER COMPLETO DA TELA DE CONFIGURAÇÕES
+   ========================================================================== */
+.alterar_dados_pessoais_tela_configuracoes,
+.mudar_senha_tela_configuracoes,
+.restaurar_persoalizacao_painel,
+.btn_selecao_config,
+.botao_modo_noturno,
+.botao_cor_pasta,
+.botao_cor_texto,
+.salvar_alteracoes {
+    transition: transform 0.18s ease, background 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.alterar_dados_pessoais_tela_configuracoes:hover,
+.mudar_senha_tela_configuracoes:hover,
+.restaurar_persoalizacao_painel:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn_selecao_config:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px) scale(1.03);
+}
+
+.botao_modo_noturno:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: scale(1.05);
+}
+
+.botao_cor_pasta:hover,
+.botao_cor_texto:hover {
+    border-color: #ffffff;
+    transform: scale(1.14);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
+
+.salvar_alteracoes {
+    background: var(--vidro-escuro);
+    border-color: var(--borda-suave);
+}
+
+.salvar_alteracoes:hover {
+    background-color: rgba(34, 197, 94, 0.42);
+    border-color: rgba(134, 239, 172, 0.95);
+    transform: translateY(-2px);
+}
+/* ==========================================================================
+   SOBRESCRITA DO BOTÃO "CREATE FOLDER" -> "+ CRIAR PASTA" (ESTILO VIDRO)
+   ========================================================================== */
+.criacao_pastas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: 62px;
+    padding: 0 22px;
+    background: rgba(42, 23, 66, 0.48) !important;
+    background-image: linear-gradient(
+        135deg,
+        rgba(168, 85, 247, 0.28),
+        rgba(35, 20, 55, 0.62)
+    ) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 22px;
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-/* ========================================
-PC / TELAS MAIORES
-======================================== */
+.criacao_pastas::before {
+    content: "📁";
+    font-size: 18px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
 
-@media (min-width: 601px) {
-    .tela_configuracoes {
-        padding: 14px 16px 24px;
-        gap: 14px;
-    }
+.criacao_pastas::after {
+    content: "+ Criar pasta";
+    line-height: 1;
+}
 
-    .tema_1,
-    .tema_2,
-    .tema_3,
-    .tema_4,
-    .tema_5,
-    .tema_6,
-    .novo_tema {
-        flex: 0 0 96px;
-        width: 96px;
-        height: 124px;
-        font-size: 13px;
-    }
+.criacao_pastas:hover {
+    background: rgba(74, 38, 118, 0.66) !important;
+    background-image: linear-gradient(
+        135deg,
+        rgba(192, 132, 252, 0.38),
+        rgba(52, 27, 84, 0.74)
+    ) !important;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 24px rgba(139, 92, 246, 0.38),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
 
-    .botao_cor_pasta,
-    .botao_cor_texto {
-        width: 24px;
-        height: 24px;
-    }
+.criacao_pastas:active {
+    transform: scale(0.98);
+}
 
-    .cadeado_emogi svg,
-    .voltar_emogi_restaurar_padores svg {
-        width: 44px;
-        height: 44px;
-    }
+body.modo_noturno_ativo .criacao_pastas {
+    background: rgba(18, 10, 32, 0.84) !important;
+    background-image: linear-gradient(
+        135deg,
+        rgba(126, 34, 206, 0.28),
+        rgba(16, 9, 28, 0.9)
+    ) !important;
+    border-color: rgba(255, 255, 255, 0.6);
+}
 
-    .painel_alterar_senha_texto,
-    .painel_restaurar_padroes_texto {
-        font-size: 15px;
-    }
+/* ==========================================================================
+   PAINEL SUPERIOR CENTRALIZADO E CONTRASTE — TELA DE FINANÇAS
+   ========================================================================== */
+#pasta_financas_anual .fin_topo_barra {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 24px 24px 0 0;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    border-bottom: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+
+#pasta_financas_anual .fin_btn_voltar {
+    grid-column: 1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--borda-suave);
+    background: rgba(35, 20, 55, 0.48);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: var(--sombra-texto);
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+#pasta_financas_anual .fin_btn_voltar:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#pasta_financas_anual .fin_titulo_ano {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(35, 20, 55, 0.48);
+    border: 1.5px solid var(--borda-suave);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: var(--sombra-texto);
+}
+
+#pasta_financas_anual .fin_subtitulo_ano {
+    margin-top: -14px;
+    padding: 0 14px 14px;
+    border-radius: 0 0 24px 24px;
+    background: var(--vidro-escuro);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1.5px solid rgba(255, 255, 255, 0.68);
+    border-top: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    color: #ffffff;
+    font-size: 13.5px;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: var(--sombra-texto);
+}
+
+#pasta_financas_anual .fin_input_salario {
+    background: rgba(25, 13, 42, 0.58) !important;
+    border-color: rgba(255, 255, 255, 0.78) !important;
+    color: #ffffff !important;
+}
+
+#pasta_financas_anual .fin_input_salario::placeholder {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
+
+#pasta_financas_anual .fin_btn_add_conta:hover {
+    background: var(--vidro-hover);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+/* ==========================================================================
+   HOVER COMPLETO — PERFIL (COM CORES) E TELAS DE ACESSO
+   ========================================================================== */
+
+/* 1. Tela de Perfil */
+.retornar_tela_perfil,
+.alterar_foto_perfil,
+.alterar_dados_pessoais,
+.trocar_de_conta,
+.sair_da_conta {
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.retornar_tela_perfil:hover,
+.alterar_foto_perfil:hover {
+    background-color: rgba(88, 46, 138, 0.72);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+}
+
+.alterar_dados_pessoais:hover {
+    background-color: rgba(168, 85, 247, 0.45);
+    border-color: #e9d5ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+}
+
+.trocar_de_conta:hover {
+    background-color: rgba(59, 130, 246, 0.42);
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.32);
+}
+
+.sair_da_conta:hover {
+    background-color: rgba(220, 38, 38, 0.45);
+    border-color: #fca5a5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+}
+
+/* 2. Telas de Login, Cadastro e Recuperação de Senha */
+.esqueci_senha,
+.entrar_conta,
+.botao_criar_conta,
+.enviar_codigo_recuperacao,
+.voltar_login,
+.salvar_nova_senha,
+.ir_para_login {
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.entrar_conta:hover,
+.enviar_codigo_recuperacao:hover,
+.salvar_nova_senha:hover,
+.ir_para_login:hover {
+    background-color: rgba(34, 197, 94, 0.42);
+    border-color: #86efac;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.32);
+}
+
+.botao_criar_conta:hover {
+    background-color: rgba(168, 85, 247, 0.45);
+    border-color: #e9d5ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+}
+
+.esqueci_senha:hover {
+    background-color: rgba(245, 158, 11, 0.36);
+    border-color: #fde047;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+}
+
+.voltar_login:hover {
+    background-color: rgba(88, 46, 138, 0.72);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
 }

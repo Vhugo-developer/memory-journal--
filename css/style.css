@@ -2127,3 +2127,136 @@ body.modo_noturno_ativo .criacao_pastas {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
 }
+/* ==========================================================================
+   TRAVA DE ROLAGEM LATERAL E FUNDO ATÉ AS PONTAS NO MOBILE
+   ========================================================================== */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+}
+
+.tela,
+.tela.tela_ativa,
+.painel_fundo_secoes,
+.painel_fundo_caderno,
+.tela_inicial,
+.tela_login,
+.tela_cadastro,
+.tela_recuperacao,
+.tela_perfil,
+.tela_dados_pessoais,
+.tela_configuracoes {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+}
+
+/* Estende o fundo até as pontas da tela e evita arraste lateral do fundo */
+.tela_inicial,
+.tela_login,
+.tela_cadastro,
+.tela_recuperacao,
+.tela_perfil,
+.tela_dados_pessoais,
+.tela_configuracoes,
+.painel_fundo_secoes,
+.painel_fundo_caderno {
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Impede que grids, linhas de formulário, tabelas de calendário ou textos empurrem para o lado */
+.grade_botoes,
+.painel_pastas_secao_pastas,
+.lista_itens_area_rolavel,
+.painel_caderno,
+.form_dados_pessoais,
+.linha_dupla_dados_pessoais,
+.cal_grade_semana,
+.cal_grade_dias,
+.cab_bloco_midias,
+.cab_coluna_links,
+.cab_link_item {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Garante quebra de linha em URLs ou palavras longas que causam overflow horizontal */
+.cab_link_texto_url,
+.texto_item_checklist,
+.fin_conta_nome,
+.cal_evento_titulo {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    .tela,
+    .tela.tela_ativa {
+        max-width: 100% !important;
+        border-radius: 0 !important;
+    }
+
+    .tela_inicial {
+        padding: 16px 12px;
+    }
+
+    .painel_fundo_secoes,
+    .painel_fundo_caderno {
+        padding: 14px 12px 18px;
+        border-radius: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   SOBRESCRITA FINAL — LOGIN POR E-MAIL, AVISOS, TROCA DE CONTA E SESSÃO
+   ========================================================================== */
+.mensagem_aviso_acesso {
+    min-height: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    color: #bbf7d0;
+    text-shadow: var(--sombra-texto);
+}
+
+.mensagem_aviso_acesso:empty {
+    display: none;
+}
+
+.tela_login input::placeholder,
+.tela_cadastro input::placeholder,
+.tela_recuperacao input::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+#btn_entrar_outra_conta {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
+    color: #ffffff;
+    cursor: pointer;
+    background-color: rgba(59, 130, 246, 0.35);
+    border: 1.5px solid rgba(147, 197, 253, 0.88);
+    transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+#btn_entrar_outra_conta:hover {
+    background-color: rgba(59, 130, 246, 0.52);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}

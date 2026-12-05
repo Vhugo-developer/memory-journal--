@@ -13,144 +13,148 @@
 <body>
 
     <!-- ==========================================
-         1. TELAS DE ACESSO (LOGIN, CADASTRO, RECUPERAÇÃO)
-         ========================================== -->
-    <section id="login" class="tela tela_login tela_ativa">
-        <header class="menu_topo_login">
-            <h1 class="titulo_diario_login">Meu Diário de Memórias ♡</h1>
-        </header>
+    1. TELAS DE ACESSO (LOGIN, CADASTRO, RECUPERAÇÃO)
+    ========================================== -->
+<section id="login" class="tela tela_login">
+   <header class="menu_topo_login">
+       <h1 class="titulo_diario_login">Meu Diário de Memórias ♡</h1>
+   </header>
 
-        <main class="painel_login">
-            <h2 class="titulo_painel_login">Bem-vinda de volta! 🌸</h2>
-            <p class="texto_painel_login">Entre com seu login e senha para continuar.</p>
+   <main class="painel_login">
+       <h2 class="titulo_painel_login">Bem-vinda de volta! 🌸</h2>
+       <p class="texto_painel_login">Entre com seu e-mail e senha para continuar.</p>
 
-            <div class="campo_login">
-                <label for="identificacao_login">Login</label>
-                <input type="text" id="identificacao_login" placeholder="Digite seu login" autocomplete="username">
-            </div>
+       <div class="campo_login">
+           <label for="identificacao_login">E-mail</label>
+           <input type="email" id="identificacao_login" placeholder="Digite seu e-mail" autocomplete="email">
+       </div>
 
-            <div class="campo_senha_login">
-                <label for="senha_login">Senha</label>
-                <input type="password" id="senha_login" placeholder="Digite sua senha" autocomplete="current-password">
-            </div>
+       <div class="campo_senha_login">
+           <label for="senha_login">Senha</label>
+           <input type="password" id="senha_login" placeholder="Digite sua senha" autocomplete="current-password">
+       </div>
 
-            <div id="erro_login" class="mensagem_erro_acesso" aria-live="polite"></div>
+       <div id="erro_login" class="mensagem_erro_acesso" aria-live="polite"></div>
 
-            <button type="button" class="esqueci_senha" onclick="AbrirSecao('recuperacao_senha')">
-                Esqueci minha senha
-            </button>
+       <button type="button" class="esqueci_senha" onclick="AbrirSecao('recuperacao_senha')">
+           Esqueci minha senha
+       </button>
 
-            <button type="button" class="entrar_conta" onclick="FazerLogin()">
-                Entrar
-            </button>
+       <button type="button" class="entrar_conta" onclick="FazerLogin()">
+           Entrar
+       </button>
 
-            <div class="bloco_criar_conta">
-                <span class="texto_criar_conta">Ainda não tem uma conta?</span>
-                <button type="button" class="botao_criar_conta" onclick="AbrirSecao('cadastro')">
-                    Criar conta
-                </button>
-            </div>
-        </main>
-    </section>
+       <div class="bloco_criar_conta">
+           <span class="texto_criar_conta">Ainda não tem uma conta?</span>
+           <button type="button" class="botao_criar_conta" onclick="AbrirSecao('cadastro')">
+               Criar conta
+           </button>
+       </div>
+   </main>
+</section>
 
-    <section id="cadastro" class="tela tela_cadastro">
-        <header class="menu_topo_login">
-            <h1 class="titulo_diario_login">Criar Conta ♡</h1>
-        </header>
+<section id="cadastro" class="tela tela_cadastro">
+   <header class="menu_topo_login">
+       <h1 class="titulo_diario_login">Criar Conta ♡</h1>
+   </header>
 
-        <main class="painel_login">
-            <h2 class="titulo_painel_login">Novo acesso ✨</h2>
-            <p class="texto_painel_login">Crie seu login e senha na hora. Digite ambos duas vezes para confirmar.</p>
+   <main class="painel_login">
+       <h2 class="titulo_painel_login">Novo acesso ✨</h2>
+       <p class="texto_painel_login">Crie sua conta com e-mail e senha. Digite ambos duas vezes para confirmar.</p>
 
-            <div class="campo_login">
-                <label for="novo_login">Login</label>
-                <input type="text" id="novo_login" placeholder="Digite seu login" autocomplete="off">
-            </div>
+       <div class="campo_login">
+           <label for="novo_login">E-mail</label>
+           <input type="email" id="novo_login" placeholder="Digite seu e-mail" autocomplete="email">
+       </div>
 
-            <div class="campo_login">
-                <label for="confirmar_novo_login">Confirmar login</label>
-                <input type="text" id="confirmar_novo_login" placeholder="Digite seu login novamente" autocomplete="off">
-            </div>
+       <div class="campo_login">
+           <label for="confirmar_novo_login">Confirmar e-mail</label>
+           <input type="email" id="confirmar_novo_login" placeholder="Digite seu e-mail novamente" autocomplete="email">
+       </div>
 
-            <div class="campo_senha_login">
-                <label for="nova_senha_cadastro">Senha</label>
-                <input type="password" id="nova_senha_cadastro" placeholder="Crie sua senha" autocomplete="new-password">
-            </div>
+       <div class="campo_senha_login">
+           <label for="nova_senha_cadastro">Senha</label>
+           <input type="password" id="nova_senha_cadastro" placeholder="Crie sua senha (mín. 6 caracteres)" autocomplete="new-password">
+       </div>
 
-            <div class="campo_senha_login">
-                <label for="confirmar_senha_cadastro">Confirmar senha</label>
-                <input type="password" id="confirmar_senha_cadastro" placeholder="Digite sua senha novamente" autocomplete="new-password">
-            </div>
+       <div class="campo_senha_login">
+           <label for="confirmar_senha_cadastro">Confirmar senha</label>
+           <input type="password" id="confirmar_senha_cadastro" placeholder="Digite sua senha novamente" autocomplete="new-password">
+       </div>
 
-            <div id="erro_cadastro" class="mensagem_erro_acesso" aria-live="polite"></div>
+       <div id="erro_cadastro" class="mensagem_erro_acesso" aria-live="polite"></div>
+       <div id="aviso_cadastro" class="mensagem_aviso_acesso" aria-live="polite"></div>
 
-            <button type="button" class="entrar_conta" onclick="CriarContaNaHora()">
-                Criar conta agora
-            </button>
+       <button type="button" class="entrar_conta" onclick="CriarContaNaHora()">
+           Criar conta agora
+       </button>
 
-            <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
-                ⬅ Voltar para o login
-            </button>
-        </main>
-    </section>
+       <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
+           ⬅ Voltar para o login
+       </button>
+   </main>
+</section>
 
-    <section id="recuperacao_senha" class="tela tela_recuperacao">
-        <header class="menu_topo_login">
-            <h1 class="titulo_diario_login">Recuperar Senha 🔐</h1>
-        </header>
+<section id="recuperacao_senha" class="tela tela_recuperacao">
+   <header class="menu_topo_login">
+       <h1 class="titulo_diario_login">Recuperar Senha 🔐</h1>
+   </header>
 
-        <div class="painel_recuperacao_senha">
-            <div class="etapa_identificacao_recuperacao">
-                <h2 class="titulo_recuperacao_senha">Informe seu login</h2>
-                <p class="texto_recuperacao_senha">Digite o login cadastrado para redefinir sua senha.</p>
+   <div class="painel_recuperacao_senha">
+       <div class="etapa_identificacao_recuperacao">
+           <h2 class="titulo_recuperacao_senha">Redefinir por e-mail</h2>
+           <p class="texto_recuperacao_senha">Digite o e-mail da conta para receber o link de redefinição e o aviso de segurança.</p>
 
-                <div class="campo_identificacao_recuperacao">
-                    <label for="identificacao_recuperacao">Login</label>
-                    <input type="text" id="identificacao_recuperacao" placeholder="Digite seu login">
-                </div>
+           <div class="campo_identificacao_recuperacao">
+               <label for="identificacao_recuperacao">E-mail cadastrado</label>
+               <input type="email" id="identificacao_recuperacao" placeholder="Digite seu e-mail" autocomplete="email">
+           </div>
 
-                <div id="erro_recuperacao" class="mensagem_erro_acesso" aria-live="polite"></div>
+           <div id="erro_recuperacao" class="mensagem_erro_acesso" aria-live="polite"></div>
+           <div id="aviso_recuperacao" class="mensagem_aviso_acesso" aria-live="polite"></div>
 
-                <button type="button" class="enviar_codigo_recuperacao" onclick="IniciarRecuperacaoSenha()">
-                    Continuar
-                </button>
-                <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
-                    ⬅ Voltar para o login
-                </button>
-            </div>
+           <button type="button" class="enviar_codigo_recuperacao" onclick="IniciarRecuperacaoSenha()">
+               Enviar link por e-mail
+           </button>
+           <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
+               ⬅ Voltar para o login
+           </button>
+       </div>
 
-            <div class="etapa_nova_senha" hidden>
-                <h2 class="titulo_nova_senha">Criar nova senha 🔑</h2>
-                <p class="texto_nova_senha">Escolha uma nova senha para proteger sua conta.</p>
+       <div class="etapa_nova_senha" hidden>
+           <h2 class="titulo_nova_senha">Criar nova senha 🔑</h2>
+           <p class="texto_nova_senha">Link validado! Digite e confirme sua nova senha abaixo.</p>
 
-                <div class="campo_nova_senha">
-                    <label for="nova_senha">Nova senha</label>
-                    <input type="password" id="nova_senha" placeholder="Digite sua nova senha">
-                </div>
+           <div class="campo_nova_senha">
+               <label for="nova_senha">Nova senha</label>
+               <input type="password" id="nova_senha" placeholder="Digite sua nova senha (mín. 6 caracteres)" autocomplete="new-password">
+           </div>
 
-                <div class="campo_confirmar_senha">
-                    <label for="confirmar_nova_senha">Confirmar nova senha</label>
-                    <input type="password" id="confirmar_nova_senha" placeholder="Confirme sua nova senha">
-                </div>
+           <div class="campo_confirmar_senha">
+               <label for="confirmar_nova_senha">Confirmar nova senha</label>
+               <input type="password" id="confirmar_nova_senha" placeholder="Confirme sua nova senha" autocomplete="new-password">
+           </div>
 
-                <div id="erro_nova_senha_rec" class="mensagem_erro_acesso" aria-live="polite"></div>
+           <div id="erro_nova_senha_rec" class="mensagem_erro_acesso" aria-live="polite"></div>
 
-                <button type="button" class="salvar_nova_senha" onclick="SalvarNovaSenhaRecuperacao()">
-                    Confirmar nova senha
-                </button>
-            </div>
+           <button type="button" class="salvar_nova_senha" onclick="SalvarNovaSenhaRecuperacao()">
+               Confirmar nova senha
+           </button>
+           <button type="button" class="voltar_login" onclick="AbrirSecao('login')">
+               ⬅ Voltar para o login
+           </button>
+       </div>
 
-            <div class="etapa_senha_validada" hidden>
-                <div class="icone_senha_validada"><span>✓</span></div>
-                <h2 class="titulo_senha_validada">Senha alterada! 💜</h2>
-                <p class="texto_senha_validada">Sua senha foi atualizada com sucesso.</p>
-                <button type="button" class="ir_para_login" onclick="AbrirSecao('login')">
-                    Fazer login
-                </button>
-            </div>
-        </div>
-    </section>
-
+       <div class="etapa_senha_validada" hidden>
+           <div class="icone_senha_validada"><span>✓</span></div>
+           <h2 class="titulo_senha_validada">Senha alterada! 💜</h2>
+           <p class="texto_senha_validada">Sua senha foi atualizada e a notificação de alteração foi enviada para o seu e-mail.</p>
+           <button type="button" class="ir_para_login" onclick="AbrirSecao('login')">
+               Fazer login
+           </button>
+       </div>
+   </div>
+</section>
     <!-- ==========================================
          2. TELA INICIAL
          ========================================== -->
@@ -785,9 +789,10 @@
     <dialog class="dialog_perfil" id="dialog_trocar_conta">
         <div class="dialog_perfil_box">
             <h3 class="dialog_perfil_titulo">Trocar de conta</h3>
-            <p class="dialog_perfil_texto">Escolha uma das contas salvas:</p>
+            <p class="dialog_perfil_texto">Escolha uma conta salva neste aparelho ou entre com outro e-mail:</p>
             <div class="lista_contas_salvas" id="lista_contas_salvas"></div>
             <div class="dialog_perfil_acoes">
+                <button class="btn_dialog_confirmar_verde" type="button" id="btn_entrar_outra_conta">Outra conta</button>
                 <button class="btn_dialog_nao" type="button" id="btn_fechar_trocar_conta">Cancelar</button>
             </div>
         </div>

@@ -1,138 +1,22 @@
+// ==========================================================================
+// 0. CONFIGURAÇÃO SUPABASE AUTH & SESSÃO
+// ==========================================================================
 const SUPABASE_URL = 'https://vvrfmpzncmzvkxmhdeif.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_1ucU2mwslPbONqObEdEbQQ_ZqXvY-S4';
-const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+    }
+});
 
 let usuarioAtual = null;
-
-// Cadastro (com senha criptografada/hasheada no servidor do Supabase Auth)
-window.CriarContaNaHora = async function () {
-    const email = document.getElementById('novo_login')?.value.trim() || '';
-    const email2 = document.getElementById('confirmar_novo_login')?.value.trim() || '';
-    const senha = document.getElementById('nova_senha_cadastro')?.value || '';
-    const senha2 = document.getElementById('confirmar_senha_cadastro')?.value || '';
-    const erroEl = document.getElementById('erro_cadastro');
-
-    if (!email || !email2 || !senha || !senha2) {
-        if (erroEl) erroEl.textContent = 'Preencha todos os campos.';
-        return;
-    }
-    if (email !== email2) {
-        if (erroEl) erroEl.textContent = 'Os e-mails/logins não são iguais.';
-        return;
-    }
-    if (senha !== senha2 || senha.length < 6) {
-        if (erroEl) erroEl.textContent = 'As senhas devem ser iguais e ter pelo menos 6 caracteres.';
-        return;
-    }
-
-    const { data, error } = await sbClient.auth.signUp({ email, password: senha });
-    if (error) {
-        if (erroEl) erroEl.textContent = error.message;
-        return;
-    }
-
-    usuarioAtual = data.user;
-    if (erroEl) erroEl.textContent = '';
-    AbrirSecao('inicial');
-};
-
-// Login
-window.FazerLogin = async function () {
-    const email = document.getElementById('identificacao_login')?.value.trim() || '';
-    const senha = document.getElementById('senha_login')?.value || '';
-    const erroEl = document.getElementById('erro_login');
-
-    if (!email || !senha) {
-        if (erroEl) erroEl.textContent = 'Preencha seu e-mail e senha.';
-        return;
-    }
-
-    const { data, error } = await sbClient.auth.signInWithPassword({ email, password: senha });
-    if (error) {
-        if (erroEl) erroEl.textContent = 'E-mail ou senha inválidos.';
-        return;
-    }
-
-    usuarioAtual = data.user;
-    if (erroEl) erroEl.textContent = '';
-    await carregarDadosDoBancoParaLocal();
-    AbrirSecao('inicial');
-};
-
-// Salvar qualquer seção (pastas, histórias, listas, finanças, calendário, cabelos)
-async function salvarDadosNuvem(tipo, chave, payload) {
-    if (!usuarioAtual) return;
-    const { error } = await sbClient
-        .from('dados_secoes')
-        .upsert(
-            {
-                usuario_id: usuarioAtual.id,
-                tipo,
-                chave,
-                payload,
-                atualizado_em: new Date().toISOString()
-            },
-            { onConflict: 'usuario_id,tipo,chave' }
-        );
-
-    if (error) console.error('Erro ao salvar no Supabase:', error);
-}
-
-// Carregar dados do usuário ao entrar
-async function carregarDadosDoBancoParaLocal() {
-    if (!usuarioAtual) return;
-    const { data, error } = await sbClient
-        .from('dados_secoes')
-        .select('tipo, chave, payload')
-        .eq('usuario_id', usuarioAtual.id);
-
-    if (error || !data) return;
-
-    data.forEach(linha => {
-        if (linha.tipo === 'pastas') {
-            salvarStorageJSON(STORAGE_KEYS.PASTAS, linha.payload);
-        } else if (linha.tipo === 'historia') {
-            localStorage.setItem(STORAGE_KEYS.CONTEUDO_HISTORIA + linha.chave, linha.payload.texto || '');
-        } else if (linha.tipo === 'checklist') {
-            salvarStorageJSON(STORAGE_KEYS.ITENS_LISTA + linha.chave, linha.payload);
-        } else if (linha.tipo === 'financas') {
-            salvarStorageJSON(STORAGE_KEYS.FINANCAS + linha.chave, linha.payload);
-        } else if (linha.tipo === 'calendario') {
-            salvarStorageJSON(STORAGE_KEYS.CALENDARIO + linha.chave, linha.payload);
-        } else if (linha.tipo === 'cabelos') {
-            salvarStorageJSON(STORAGE_KEYS.CABELOS + linha.chave, linha.payload);
-        }
-    });
-}
+let sessaoAtiva = false;
 
 // ==========================================================================
-// 1. NAVEGAÇÃO CENTRAL ENTRE TELAS
-// ==========================================================================
-const todasAsTelas = document.querySelectorAll('.tela:not(.modelo_pasta)');
-
-window.AbrirSecao = function (nomeSecao) {
-    if (nomeSecao === 'dados_pessoais') {
-        preencherCamposDadosPessoais();
-    }
-
-    todasAsTelas.forEach(tela => {
-        tela.classList.remove('tela_ativa');
-        tela.style.display = 'none';
-    });
-
-    const alvo = document.getElementById(nomeSecao);
-    if (alvo) {
-        alvo.style.display = '';
-        alvo.classList.add('tela_ativa');
-    }
-
-    if (nomeSecao === 'perfil') {
-        aplicarDadosNoPainelEsquerdoPerfil(obterDadosPessoaisSalvos());
-    }
-};
-
-// ==========================================================================
-// 2. CONFIGURAÇÃO DAS SEÇÕES E ARMAZENAMENTO LOCAL
+// 1. CONFIGURAÇÃO DAS SEÇÕES E ARMAZENAMENTO LOCAL
 // ==========================================================================
 const STORAGE_KEYS = {
     PASTAS: 'diario_memorias_pastas_v1',
@@ -145,8 +29,11 @@ const STORAGE_KEYS = {
     CONTA_ATIVA: 'diario_memorias_conta_ativa_v1',
     DADOS_PESSOAIS: 'diario_memorias_dados_pessoais_v1',
     CONFIG_APP: 'diario_memorias_config_app_v1',
-    SENHA_APP: 'diario_memorias_senha_app_v1'
+    SENHA_APP: 'diario_memorias_senha_app_v1',
+    EMAIL_RECUPERACAO: 'diario_memorias_email_recuperacao'
 };
+
+const TELAS_PUBLICAS = new Set(['login', 'cadastro', 'recuperacao_senha']);
 
 const CONFIG_SECOES = {
     tela_fundo_historias: {
@@ -253,6 +140,38 @@ function salvarStorageJSON(chave, valor) {
 }
 
 // ==========================================================================
+// 2. NAVEGAÇÃO CENTRAL ENTRE TELAS
+// ==========================================================================
+const todasAsTelas = document.querySelectorAll('.tela:not(.modelo_pasta)');
+
+window.AbrirSecao = function (nomeSecao) {
+    const emRecuperacaoPorLink = window.location.hash.includes('type=recovery');
+
+    if (!sessaoAtiva && !TELAS_PUBLICAS.has(nomeSecao) && !emRecuperacaoPorLink) {
+        nomeSecao = 'login';
+    }
+
+    if (nomeSecao === 'dados_pessoais') {
+        preencherCamposDadosPessoais();
+    }
+
+    todasAsTelas.forEach(tela => {
+        tela.classList.remove('tela_ativa');
+        tela.style.display = 'none';
+    });
+
+    const alvo = document.getElementById(nomeSecao);
+    if (alvo) {
+        alvo.style.display = '';
+        alvo.classList.add('tela_ativa');
+    }
+
+    if (nomeSecao === 'perfil') {
+        aplicarDadosNoPainelEsquerdoPerfil(obterDadosPessoaisSalvos());
+    }
+};
+
+// ==========================================================================
 // 3. CRIAÇÃO, EXCLUSÃO (PRESSÃO LONGA) E ABERTURA DE PASTAS
 // ==========================================================================
 let secaoAtualPasta = '';
@@ -304,6 +223,7 @@ window.ConfirmarCriacaoPasta = function () {
     const pastas = lerStorageJSON(STORAGE_KEYS.PASTAS, []);
     pastas.push(novaPasta);
     salvarStorageJSON(STORAGE_KEYS.PASTAS, pastas);
+    salvarDadosNuvem('pastas', 'global', pastas);
 
     adicionarPastaNaTela(novaPasta);
     FecharDialogCriarPasta();
@@ -337,6 +257,7 @@ document.getElementById('btn_sim_excluir')?.addEventListener('click', () => {
 
     const atualizadas = lerStorageJSON(STORAGE_KEYS.PASTAS, []).filter(p => String(p.id) !== id);
     salvarStorageJSON(STORAGE_KEYS.PASTAS, atualizadas);
+    salvarDadosNuvem('pastas', 'global', atualizadas);
 
     [
         STORAGE_KEYS.CONTEUDO_HISTORIA,
@@ -429,13 +350,11 @@ window.AbrirPasta = function (id, secaoClasse, nomePasta) {
         secaoId: cfg.secaoId
     };
 
-    // 1) Pastas com Checklist (Autocuidado, Filmes, Livros, Minhas Memórias, Compras)
     if (ehSecaoChecklist(secaoFinal)) {
         abrirPastaChecklist(pastaAbertaAtual);
         return;
     }
 
-    // 2) Finanças Anual
     if (secaoFinal === 'tela_fundo_financas') {
         renderizarPainelAnualFinancas(pastaAbertaAtual);
         document.getElementById('btn_voltar_secao_financas').onclick = () => AbrirSecao('financas');
@@ -443,7 +362,6 @@ window.AbrirPasta = function (id, secaoClasse, nomePasta) {
         return;
     }
 
-    // 3) Calendário Anual
     if (secaoFinal === 'tela_fundo_calendario') {
         renderizarPainelAnualCalendario(pastaAbertaAtual);
         document.getElementById('btn_voltar_secao_calendario').onclick = () => AbrirSecao('calendario');
@@ -451,7 +369,6 @@ window.AbrirPasta = function (id, secaoClasse, nomePasta) {
         return;
     }
 
-    // 4) Cabelos (Blocos com Fotos e Links)
     if (secaoFinal === 'tela_fundo_cabelos') {
         renderizarBlocosCabelosPasta(pastaAbertaAtual);
         document.getElementById('btn_voltar_secao_cabelos').onclick = () => AbrirSecao('cabelos');
@@ -459,7 +376,6 @@ window.AbrirPasta = function (id, secaoClasse, nomePasta) {
         return;
     }
 
-    // 5) Minhas Histórias (Escrita livre ilimitada harmonizada)
     const tituloEl = document.getElementById('titulo_pasta_aberta');
     const descEl = document.getElementById('descricao_pasta_aberta');
     const textoEl = document.getElementById('texto_pasta_aberta');
@@ -480,7 +396,6 @@ window.AbrirPasta = function (id, secaoClasse, nomePasta) {
 
 // ==========================================================================
 // 5. MOTOR UNIFICADO DAS PASTAS DE CHECKLIST
-//    (AUTOCUIDADO, FILMES, LIVROS, MINHAS MEMÓRIAS, COMPRAS)
 // ==========================================================================
 const fundoPastaLista = document.getElementById('fundo_pasta_lista');
 const tituloPastaLista = document.getElementById('titulo_pasta_lista');
@@ -505,6 +420,7 @@ function obterItensPastaChecklist(pastaId) {
 
 function salvarItensPastaChecklist(pastaId, itens) {
     salvarStorageJSON(STORAGE_KEYS.ITENS_LISTA + pastaId, itens);
+    salvarDadosNuvem('checklist', pastaId, itens);
 }
 
 function abrirDialogAdicionarOuEditarItem(itemExistente = null) {
@@ -668,7 +584,10 @@ let timerStatusHistoria = null;
 
 function salvarHistoriaAtual() {
     if (!pastaAbertaAtual || !textoPastaAberta) return;
-    localStorage.setItem(STORAGE_KEYS.CONTEUDO_HISTORIA + pastaAbertaAtual.id, textoPastaAberta.value);
+    const texto = textoPastaAberta.value;
+    localStorage.setItem(STORAGE_KEYS.CONTEUDO_HISTORIA + pastaAbertaAtual.id, texto);
+    salvarDadosNuvem('historia', pastaAbertaAtual.id, { texto });
+
     if (statusSalvamentoPasta) {
         statusSalvamentoPasta.textContent = 'Salvo ✓';
         clearTimeout(timerStatusHistoria);
@@ -684,100 +603,272 @@ textoPastaAberta?.addEventListener('input', () => {
 });
 
 // ==========================================================================
-// 7. AUTENTICAÇÃO (LOGIN, CADASTRO E RECUPERAÇÃO DE SENHA)
+// 7. AUTENTICAÇÃO POR E-MAIL, REDEFINIÇÃO, TROCA DE CONTA E NUVEM
 // ==========================================================================
-function obterCredenciaisSalvas() {
-    return lerStorageJSON(STORAGE_KEYS.SENHA_APP, null);
+function emailValido(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-window.FazerLogin = function () {
-    const loginInput = document.getElementById('identificacao_login')?.value.trim() || '';
-    const senhaInput = document.getElementById('senha_login')?.value || '';
-    const erroEl = document.getElementById('erro_login');
+function registrarContaSalva(email) {
+    if (!email) return;
+    const limpo = email.trim().toLowerCase();
+    const contas = lerStorageJSON(STORAGE_KEYS.CONTAS, []);
+    const atualizadas = [limpo, ...contas.filter(item => item !== limpo)].slice(0, 8);
+    salvarStorageJSON(STORAGE_KEYS.CONTAS, atualizadas);
+    localStorage.setItem(STORAGE_KEYS.CONTA_ATIVA, limpo);
+}
 
-    if (!loginInput || !senhaInput) {
-        if (erroEl) erroEl.textContent = 'Preencha seu login e senha.';
-        return;
-    }
+function mostrarEtapaRecuperacao(etapa) {
+    const p1 = document.querySelector('.etapa_identificacao_recuperacao');
+    const p2 = document.querySelector('.etapa_nova_senha');
+    const p3 = document.querySelector('.etapa_senha_validada');
+    if (p1) p1.hidden = etapa !== 'identificacao';
+    if (p2) p2.hidden = etapa !== 'nova_senha';
+    if (p3) p3.hidden = etapa !== 'validada';
+}
 
-    const salvo = obterCredenciaisSalvas();
-    if (!salvo) {
-        // Primeiro acesso automático caso nenhuma conta tenha sido criada ainda
-        salvarStorageJSON(STORAGE_KEYS.SENHA_APP, { login: loginInput, senha: senhaInput });
-        if (erroEl) erroEl.textContent = '';
-        AbrirSecao('inicial');
-        return;
-    }
+async function salvarDadosNuvem(tipo, chave, payload) {
+    if (!usuarioAtual) return;
+    const { error } = await sbClient
+        .from('dados_secoes')
+        .upsert(
+            {
+                usuario_id: usuarioAtual.id,
+                tipo,
+                chave,
+                payload,
+                atualizado_em: new Date().toISOString()
+            },
+            { onConflict: 'usuario_id,tipo,chave' }
+        );
 
-    if (loginInput === salvo.login && senhaInput === salvo.senha) {
-        if (erroEl) erroEl.textContent = '';
-        AbrirSecao('inicial');
-    } else {
-        if (erroEl) erroEl.textContent = 'Login ou senha incorretos.';
-    }
-};
+    if (error) console.error('Erro ao salvar no Supabase:', error);
+}
 
-window.CriarContaNaHora = function () {
-    const login1 = document.getElementById('novo_login')?.value.trim() || '';
-    const login2 = document.getElementById('confirmar_novo_login')?.value.trim() || '';
-    const senha1 = document.getElementById('nova_senha_cadastro')?.value || '';
+async function carregarDadosDoBancoParaLocal() {
+    if (!usuarioAtual) return;
+    const { data, error } = await sbClient
+        .from('dados_secoes')
+        .select('tipo, chave, payload')
+        .eq('usuario_id', usuarioAtual.id);
+
+    if (error || !Array.isArray(data)) return;
+
+    data.forEach(linha => {
+        if (!linha || !linha.tipo) return;
+        if (linha.tipo === 'pastas') {
+            salvarStorageJSON(STORAGE_KEYS.PASTAS, linha.payload || []);
+        } else if (linha.tipo === 'historia') {
+            localStorage.setItem(STORAGE_KEYS.CONTEUDO_HISTORIA + linha.chave, linha.payload?.texto || '');
+        } else if (linha.tipo === 'checklist') {
+            salvarStorageJSON(STORAGE_KEYS.ITENS_LISTA + linha.chave, linha.payload || []);
+        } else if (linha.tipo === 'financas') {
+            salvarStorageJSON(STORAGE_KEYS.FINANCAS + linha.chave, linha.payload || {});
+        } else if (linha.tipo === 'calendario') {
+            salvarStorageJSON(STORAGE_KEYS.CALENDARIO + linha.chave, linha.payload || {});
+        } else if (linha.tipo === 'cabelos') {
+            salvarStorageJSON(STORAGE_KEYS.CABELOS + linha.chave, linha.payload || []);
+        }
+    });
+}
+
+window.CriarContaNaHora = async function () {
+    const email = (document.getElementById('novo_login')?.value || '').trim().toLowerCase();
+    const email2 = (document.getElementById('confirmar_novo_login')?.value || '').trim().toLowerCase();
+    const senha = document.getElementById('nova_senha_cadastro')?.value || '';
     const senha2 = document.getElementById('confirmar_senha_cadastro')?.value || '';
     const erroEl = document.getElementById('erro_cadastro');
+    const avisoEl = document.getElementById('aviso_cadastro');
 
-    if (!login1 || !login2 || !senha1 || !senha2) {
+    if (erroEl) erroEl.textContent = '';
+    if (avisoEl) avisoEl.textContent = '';
+
+    if (!email || !email2 || !senha || !senha2) {
         if (erroEl) erroEl.textContent = 'Preencha todos os campos.';
         return;
     }
-    if (login1 !== login2) {
-        if (erroEl) erroEl.textContent = 'Os logins digitados não são iguais.';
+    if (!emailValido(email)) {
+        if (erroEl) erroEl.textContent = 'Digite um e-mail válido.';
         return;
     }
-    if (senha1 !== senha2) {
+    if (email !== email2) {
+        if (erroEl) erroEl.textContent = 'Os e-mails digitados não são iguais.';
+        return;
+    }
+    if (senha.length < 6) {
+        if (erroEl) erroEl.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+        return;
+    }
+    if (senha !== senha2) {
         if (erroEl) erroEl.textContent = 'As senhas digitadas não são iguais.';
         return;
     }
 
-    salvarStorageJSON(STORAGE_KEYS.SENHA_APP, { login: login1, senha: senha1 });
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { data, error } = await sbClient.auth.signUp({
+        email,
+        password: senha,
+        options: { emailRedirectTo: redirectTo }
+    });
+
+    if (error) {
+        if (erroEl) erroEl.textContent = error.message;
+        return;
+    }
+
+    registrarContaSalva(email);
+
+    if (data.session && data.user) {
+        usuarioAtual = data.user;
+        sessaoAtiva = true;
+        await carregarDadosDoBancoParaLocal();
+        AbrirSecao('inicial');
+        return;
+    }
+
+    if (avisoEl) {
+        avisoEl.textContent = `Enviamos um link de confirmação para ${email}. Confirme o e-mail e depois faça login.`;
+    }
+};
+
+window.FazerLogin = async function () {
+    const email = (document.getElementById('identificacao_login')?.value || '').trim().toLowerCase();
+    const senha = document.getElementById('senha_login')?.value || '';
+    const erroEl = document.getElementById('erro_login');
+
     if (erroEl) erroEl.textContent = '';
+
+    if (!email || !senha) {
+        if (erroEl) erroEl.textContent = 'Preencha seu e-mail e senha.';
+        return;
+    }
+    if (!emailValido(email)) {
+        if (erroEl) erroEl.textContent = 'Digite um e-mail válido.';
+        return;
+    }
+
+    const { data, error } = await sbClient.auth.signInWithPassword({ email, password: senha });
+    if (error || !data.session) {
+        if (erroEl) {
+            erroEl.textContent = error?.message?.toLowerCase().includes('email not confirmed')
+                ? 'Confirme seu e-mail antes de entrar.'
+                : 'E-mail ou senha incorretos.';
+        }
+        return;
+    }
+
+    usuarioAtual = data.user;
+    sessaoAtiva = true;
+    registrarContaSalva(email);
+    await carregarDadosDoBancoParaLocal();
     AbrirSecao('inicial');
 };
 
-window.IniciarRecuperacaoSenha = function () {
-    const loginDigitado = document.getElementById('identificacao_recuperacao')?.value.trim() || '';
+window.IniciarRecuperacaoSenha = async function () {
+    const email = (document.getElementById('identificacao_recuperacao')?.value || '').trim().toLowerCase();
     const erroEl = document.getElementById('erro_recuperacao');
-    const salvo = obterCredenciaisSalvas();
-
-    if (!loginDigitado) {
-        if (erroEl) erroEl.textContent = 'Digite seu login.';
-        return;
-    }
-    if (salvo && salvo.login !== loginDigitado) {
-        if (erroEl) erroEl.textContent = 'Login não encontrado.';
-        return;
-    }
+    const avisoEl = document.getElementById('aviso_recuperacao');
 
     if (erroEl) erroEl.textContent = '';
-    document.querySelector('.etapa_identificacao_recuperacao').hidden = true;
-    document.querySelector('.etapa_nova_senha').hidden = false;
+    if (avisoEl) avisoEl.textContent = '';
+
+    if (!email || !emailValido(email)) {
+        if (erroEl) erroEl.textContent = 'Digite um e-mail válido cadastrado.';
+        return;
+    }
+
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo });
+
+    if (error) {
+        if (erroEl) erroEl.textContent = error.message;
+        return;
+    }
+
+    localStorage.setItem(STORAGE_KEYS.EMAIL_RECUPERACAO, email);
+    if (avisoEl) {
+        avisoEl.textContent = `Enviamos o link de redefinição para ${email}. Abra o link no seu e-mail para criar a nova senha e receber o aviso.`;
+    }
 };
 
-window.SalvarNovaSenhaRecuperacao = function () {
+window.SalvarNovaSenhaRecuperacao = async function () {
     const s1 = document.getElementById('nova_senha')?.value || '';
     const s2 = document.getElementById('confirmar_nova_senha')?.value || '';
     const erroEl = document.getElementById('erro_nova_senha_rec');
 
-    if (!s1 || s1 !== s2) {
-        if (erroEl) erroEl.textContent = 'Digite e confirme a nova senha corretamente.';
+    if (erroEl) erroEl.textContent = '';
+
+    if (s1.length < 6) {
+        if (erroEl) erroEl.textContent = 'A nova senha deve ter pelo menos 6 caracteres.';
+        return;
+    }
+    if (s1 !== s2) {
+        if (erroEl) erroEl.textContent = 'As senhas digitadas não são iguais.';
         return;
     }
 
-    const salvo = obterCredenciaisSalvas() || { login: document.getElementById('identificacao_recuperacao')?.value.trim() || 'usuario' };
-    salvo.senha = s1;
-    salvarStorageJSON(STORAGE_KEYS.SENHA_APP, salvo);
+    const { error } = await sbClient.auth.updateUser({ password: s1 });
+    if (error) {
+        if (erroEl) erroEl.textContent = error.message;
+        return;
+    }
 
-    document.querySelector('.etapa_nova_senha').hidden = true;
-    document.querySelector('.etapa_senha_validada').hidden = false;
+    const emailNotificado = localStorage.getItem(STORAGE_KEYS.EMAIL_RECUPERACAO) || usuarioAtual?.email || '';
+    if (emailNotificado) {
+        localStorage.setItem('diario_memorias_notificacao_senha', JSON.stringify({
+            email: emailNotificado,
+            mensagem: 'Senha redefinida com sucesso',
+            atualizadoEm: new Date().toISOString()
+        }));
+    }
+
+    mostrarEtapaRecuperacao('validada');
 };
+
+async function sairDaContaParaLogin() {
+    await sbClient.auth.signOut();
+    usuarioAtual = null;
+    sessaoAtiva = false;
+    const campoSenha = document.getElementById('senha_login');
+    if (campoSenha) campoSenha.value = '';
+    AbrirSecao('login');
+}
+
+function renderizarListaContasSalvas() {
+    const listaEl = document.getElementById('lista_contas_salvas');
+    if (!listaEl) return;
+    const contas = lerStorageJSON(STORAGE_KEYS.CONTAS, []);
+    const ativa = (localStorage.getItem(STORAGE_KEYS.CONTA_ATIVA) || '').toLowerCase();
+    listaEl.innerHTML = '';
+
+    if (!contas.length) {
+        listaEl.innerHTML = '<p class="texto_pequeno_restaurar">Nenhuma conta salva neste dispositivo ainda.</p>';
+        return;
+    }
+
+    contas.forEach(email => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'item_conta_salva' + (email === ativa ? ' conta_ativa' : '');
+        btn.innerHTML = `
+            <div class="item_conta_info">
+                <span class="item_conta_nome">${email}</span>
+                <span class="item_conta_email">${email === ativa ? 'Conta conectada' : 'Trocar para esta conta'}</span>
+            </div>
+            <span>➜</span>
+        `;
+        btn.onclick = async () => {
+            document.getElementById('dialog_trocar_conta')?.close();
+            const inputLogin = document.getElementById('identificacao_login');
+            const inputSenha = document.getElementById('senha_login');
+            if (inputLogin) inputLogin.value = email;
+            if (inputSenha) inputSenha.value = '';
+            await sairDaContaParaLogin();
+            setTimeout(() => inputSenha?.focus(), 60);
+        };
+        listaEl.appendChild(btn);
+    });
+}
 
 // ==========================================================================
 // 8. FINANÇAS E CALENDÁRIO ANUAIS
@@ -853,11 +944,13 @@ function renderizarPainelAnualFinancas(pastaObj) {
                 item.querySelector('.fin_btn_status').onclick = () => {
                     conta.paga = !conta.paga;
                     salvarStorageJSON(STORAGE_KEYS.FINANCAS + pastaObj.id, dadosAno);
+                    salvarDadosNuvem('financas', pastaObj.id, dadosAno);
                     atualizar();
                 };
                 item.querySelector('.fin_btn_remover_conta').onclick = () => {
                     dadosMes.contas = dadosMes.contas.filter(c => c.id !== conta.id);
                     salvarStorageJSON(STORAGE_KEYS.FINANCAS + pastaObj.id, dadosAno);
+                    salvarDadosNuvem('financas', pastaObj.id, dadosAno);
                     atualizar();
                 };
                 listaContas.appendChild(item);
@@ -869,6 +962,7 @@ function renderizarPainelAnualFinancas(pastaObj) {
             dadosMes.salario = parseMoedaBR(inputSal.value);
             inputSal.value = dadosMes.salario > 0 ? formatarMoedaBR(dadosMes.salario) : '';
             salvarStorageJSON(STORAGE_KEYS.FINANCAS + pastaObj.id, dadosAno);
+            salvarDadosNuvem('financas', pastaObj.id, dadosAno);
             atualizar();
         };
 
@@ -881,6 +975,7 @@ function renderizarPainelAnualFinancas(pastaObj) {
             if (!nome || valor <= 0) return;
             dadosMes.contas.push({ id: String(Date.now()), nome, valor, paga: false });
             salvarStorageJSON(STORAGE_KEYS.FINANCAS + pastaObj.id, dadosAno);
+            salvarDadosNuvem('financas', pastaObj.id, dadosAno);
             card.querySelector('.fin_input_nome_conta').value = '';
             card.querySelector('.fin_input_valor_conta').value = '';
             form.hidden = true;
@@ -964,11 +1059,13 @@ function renderizarPainelAnualCalendario(pastaObj) {
                 row.querySelector('.cal_btn_cumprido').onclick = () => {
                     ev.cumprido = !ev.cumprido;
                     salvarStorageJSON(STORAGE_KEYS.CALENDARIO + pastaObj.id, dadosAno);
+                    salvarDadosNuvem('calendario', pastaObj.id, dadosAno);
                     atualizar();
                 };
                 row.querySelector('.cal_btn_remover_evento').onclick = () => {
                     dadosMes.eventos = dadosMes.eventos.filter(x => x.id !== ev.id);
                     salvarStorageJSON(STORAGE_KEYS.CALENDARIO + pastaObj.id, dadosAno);
+                    salvarDadosNuvem('calendario', pastaObj.id, dadosAno);
                     atualizar();
                 };
                 listaEv.appendChild(row);
@@ -985,6 +1082,7 @@ function renderizarPainelAnualCalendario(pastaObj) {
                 dadosMes.diaSelecionado = dadosMes.diaSelecionado === d ? null : d;
                 if (dadosMes.diaSelecionado) inputDia.value = d;
                 salvarStorageJSON(STORAGE_KEYS.CALENDARIO + pastaObj.id, dadosAno);
+                salvarDadosNuvem('calendario', pastaObj.id, dadosAno);
                 atualizar();
             };
         });
@@ -1000,6 +1098,7 @@ function renderizarPainelAnualCalendario(pastaObj) {
             if (!titulo || isNaN(dia) || dia < 1 || dia > totalDias) return;
             dadosMes.eventos.push({ id: String(Date.now()), dia, titulo, cumprido: false });
             salvarStorageJSON(STORAGE_KEYS.CALENDARIO + pastaObj.id, dadosAno);
+            salvarDadosNuvem('calendario', pastaObj.id, dadosAno);
             inputTit.value = '';
             form.hidden = true;
             atualizar();
@@ -1037,6 +1136,7 @@ document.getElementById('form_editar_bloco_cabelo')?.addEventListener('submit', 
     if (!contextoBlocoCabelo || !novoNome) return;
     contextoBlocoCabelo.bloco.nome = novoNome;
     salvarStorageJSON(STORAGE_KEYS.CABELOS + contextoBlocoCabelo.pastaId, contextoBlocoCabelo.blocos);
+    salvarDadosNuvem('cabelos', contextoBlocoCabelo.pastaId, contextoBlocoCabelo.blocos);
     dialogEditarBlocoCabelo?.close();
     renderizarBlocosCabelosPasta(pastaAbertaAtual);
 });
@@ -1046,6 +1146,7 @@ document.getElementById('cab_btn_criar_bloco')?.addEventListener('click', () => 
     const blocos = obterBlocosCabelos(pastaAbertaAtual.id);
     blocos.push({ id: `bloco_${Date.now()}`, nome: `Estilo ${blocos.length + 1}`, texto: '', itens: [] });
     salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaAbertaAtual.id, blocos);
+    salvarDadosNuvem('cabelos', pastaAbertaAtual.id, blocos);
     renderizarBlocosCabelosPasta(pastaAbertaAtual);
 });
 
@@ -1088,6 +1189,7 @@ function renderizarBlocosCabelosPasta(pastaObj) {
         box.querySelector('.cab_btn_excluir_bloco')?.addEventListener('click', () => {
             blocos.splice(idx, 1);
             salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+            salvarDadosNuvem('cabelos', pastaObj.id, blocos);
             renderizarBlocosCabelosPasta(pastaObj);
         });
 
@@ -1095,6 +1197,7 @@ function renderizarBlocosCabelosPasta(pastaObj) {
         textarea.oninput = () => {
             bloco.texto = textarea.value;
             salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+            salvarDadosNuvem('cabelos', pastaObj.id, blocos);
         };
 
         const midiasEl = box.querySelector('.cab_bloco_midias');
@@ -1113,16 +1216,18 @@ function renderizarBlocosCabelosPasta(pastaObj) {
                     card.querySelector('button').onclick = () => {
                         bloco.itens = bloco.itens.filter(x => x.id !== item.id);
                         salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+                        salvarDadosNuvem('cabelos', pastaObj.id, blocos);
                         renderMidias();
                     };
                     colFotos.appendChild(card);
                 } else {
                     const row = document.createElement('div');
                     row.className = 'cab_link_item';
-                    row.innerHTML = `<a href="${item.url}" target="_blank" class="cab_link_ancora"><span class="cab_link_texto_url">${item.url}</span></a><button type="button" class="cab_btn_remover_link">✕</button>`;
+                    row.innerHTML = `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="cab_link_ancora"><span class="cab_link_texto_url">${item.url}</span></a><button type="button" class="cab_btn_remover_link">✕</button>`;
                     row.querySelector('button').onclick = () => {
                         bloco.itens = bloco.itens.filter(x => x.id !== item.id);
                         salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+                        salvarDadosNuvem('cabelos', pastaObj.id, blocos);
                         renderMidias();
                     };
                     colLinks.appendChild(row);
@@ -1140,6 +1245,7 @@ function renderizarBlocosCabelosPasta(pastaObj) {
                 reader.onload = (ev) => {
                     bloco.itens.push({ id: String(Date.now()), tipo: 'foto', src: ev.target.result });
                     salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+                    salvarDadosNuvem('cabelos', pastaObj.id, blocos);
                     renderMidias();
                 };
                 reader.readAsDataURL(arq);
@@ -1155,6 +1261,7 @@ function renderizarBlocosCabelosPasta(pastaObj) {
             if (!url) return;
             bloco.itens.push({ id: String(Date.now()), tipo: 'link', url });
             salvarStorageJSON(STORAGE_KEYS.CABELOS + pastaObj.id, blocos);
+            salvarDadosNuvem('cabelos', pastaObj.id, blocos);
             box.querySelector('.cab_input_url_bloco').value = '';
             formLink.hidden = true;
             renderMidias();
@@ -1213,7 +1320,6 @@ document.getElementById('form_dados_pessoais')?.addEventListener('submit', (e) =
     AbrirSecao('perfil');
 });
 
-// Foto de perfil
 function aplicarFotoGlobal(src) {
     ['foto_perfil_usuario', 'foto_inicial_usuario', 'foto_config_usuario'].forEach(id => {
         const img = document.getElementById(id);
@@ -1268,12 +1374,25 @@ document.getElementById('btn_voltar_origem_foto')?.addEventListener('click', () 
 // Sair / Trocar conta
 window.AbrirDialogSair = () => document.getElementById('dialog_sair_conta')?.showModal();
 document.getElementById('btn_nao_sair_conta')?.addEventListener('click', () => document.getElementById('dialog_sair_conta')?.close());
-document.getElementById('btn_sim_sair_conta')?.addEventListener('click', () => {
+document.getElementById('btn_sim_sair_conta')?.addEventListener('click', async () => {
     document.getElementById('dialog_sair_conta')?.close();
-    AbrirSecao('login');
+    await sairDaContaParaLogin();
 });
-window.AbrirDialogTrocarConta = () => document.getElementById('dialog_trocar_conta')?.showModal();
+
+window.AbrirDialogTrocarConta = () => {
+    renderizarListaContasSalvas();
+    document.getElementById('dialog_trocar_conta')?.showModal();
+};
 document.getElementById('btn_fechar_trocar_conta')?.addEventListener('click', () => document.getElementById('dialog_trocar_conta')?.close());
+document.getElementById('btn_entrar_outra_conta')?.addEventListener('click', async () => {
+    document.getElementById('dialog_trocar_conta')?.close();
+    const inputLogin = document.getElementById('identificacao_login');
+    const inputSenha = document.getElementById('senha_login');
+    if (inputLogin) inputLogin.value = '';
+    if (inputSenha) inputSenha.value = '';
+    await sairDaContaParaLogin();
+    setTimeout(() => inputLogin?.focus(), 60);
+});
 
 // Configurações e Modo Noturno
 const CONFIG_PADRAO = { tema: 'magico', modoNoturno: false, corFundoPasta: '', corTextoPasta: '' };
@@ -1310,19 +1429,39 @@ document.getElementById('btn_sim_salvar_alteracoes')?.addEventListener('click', 
     document.getElementById('dialog_salvar_alteracoes')?.close();
 });
 
-window.AbrirDialogSeguranca = () => document.getElementById('dialog_alterar_senha')?.showModal();
-document.getElementById('btn_cancelar_senha')?.addEventListener('click', () => document.getElementById('dialog_alterar_senha')?.close());
-document.getElementById('btn_confirmar_mudar_senha')?.addEventListener('click', () => {
-    const login = document.getElementById('input_login_senha')?.value.trim();
-    const s1 = document.getElementById('input_nova_senha')?.value;
-    const s2 = document.getElementById('input_confirmar_nova_senha')?.value;
+window.AbrirDialogSeguranca = () => {
+    const campoEmail = document.getElementById('input_login_senha');
+    if (campoEmail && usuarioAtual?.email) {
+        campoEmail.value = usuarioAtual.email;
+    }
     const erro = document.getElementById('erro_alterar_senha');
-    if (!login || !s1 || s1 !== s2) {
-        if (erro) erro.textContent = 'Preencha o login e confirme a nova senha.';
+    if (erro) erro.textContent = '';
+    document.getElementById('dialog_alterar_senha')?.showModal();
+};
+document.getElementById('btn_cancelar_senha')?.addEventListener('click', () => document.getElementById('dialog_alterar_senha')?.close());
+document.getElementById('btn_confirmar_mudar_senha')?.addEventListener('click', async () => {
+    const s1 = document.getElementById('input_nova_senha')?.value || '';
+    const s2 = document.getElementById('input_confirmar_nova_senha')?.value || '';
+    const erro = document.getElementById('erro_alterar_senha');
+
+    if (s1.length < 6 || s1 !== s2) {
+        if (erro) erro.textContent = 'A nova senha deve ter pelo menos 6 caracteres e ser igual nos dois campos.';
         return;
     }
-    salvarStorageJSON(STORAGE_KEYS.SENHA_APP, { login, senha: s1 });
+
+    if (sessaoAtiva && usuarioAtual) {
+        const { error } = await sbClient.auth.updateUser({ password: s1 });
+        if (error) {
+            if (erro) erro.textContent = error.message;
+            return;
+        }
+    }
+
     document.getElementById('dialog_alterar_senha')?.close();
+    const n1 = document.getElementById('input_nova_senha');
+    const n2 = document.getElementById('input_confirmar_nova_senha');
+    if (n1) n1.value = '';
+    if (n2) n2.value = '';
 });
 
 window.AbrirDialogRestaurarPadroes = () => document.getElementById('dialog_restaurar_padroes')?.showModal();
@@ -1335,19 +1474,56 @@ document.getElementById('btn_confirmar_restaurar')?.addEventListener('click', ()
 });
 
 // ==========================================================================
-// 11. INICIALIZAÇÃO DO APLICATIVO
+// 11. INICIALIZAÇÃO DO APLICATIVO E PERSISTÊNCIA DE SESSÃO
 // ==========================================================================
-(function init() {
+sbClient.auth.onAuthStateChange(async (event, session) => {
+    usuarioAtual = session?.user || null;
+    sessaoAtiva = Boolean(session?.user);
+
+    if (event === 'PASSWORD_RECOVERY') {
+        mostrarEtapaRecuperacao('nova_senha');
+        AbrirSecao('recuperacao_senha');
+        return;
+    }
+
+    if (sessaoAtiva) {
+        if (usuarioAtual?.email) registrarContaSalva(usuarioAtual.email);
+        const telaAtual = document.querySelector('.tela.tela_ativa')?.id;
+        if (!telaAtual || TELAS_PUBLICAS.has(telaAtual)) {
+            AbrirSecao('inicial');
+        }
+    }
+});
+
+(async function init() {
     lerStorageJSON(STORAGE_KEYS.PASTAS, []).forEach(adicionarPastaNaTela);
     aplicarConfiguracaoNoApp(configPendente);
     aplicarDadosNoPainelEsquerdoPerfil(obterDadosPessoaisSalvos());
     aplicarFotoGlobal(localStorage.getItem('diario_memorias_foto_perfil') || '');
-    AbrirSecao('login');
+
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js')
                 .then(() => console.log('Service Worker registrado com sucesso.'))
                 .catch((erro) => console.error('Falha ao registrar Service Worker:', erro));
         });
+    }
+
+    const { data } = await sbClient.auth.getSession();
+    usuarioAtual = data?.session?.user || null;
+    sessaoAtiva = Boolean(data?.session?.user);
+
+    if (window.location.hash.includes('type=recovery')) {
+        mostrarEtapaRecuperacao('nova_senha');
+        AbrirSecao('recuperacao_senha');
+        return;
+    }
+
+    if (sessaoAtiva) {
+        if (usuarioAtual?.email) registrarContaSalva(usuarioAtual.email);
+        await carregarDadosDoBancoParaLocal();
+        AbrirSecao('inicial');
+    } else {
+        AbrirSecao('login');
     }
 })();

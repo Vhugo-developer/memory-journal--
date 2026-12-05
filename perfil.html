@@ -1,198 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
     <!-- TELA DE PERFIL -->
-    <section class="tela_perfil">
+    <section class="tela tela_perfil" id="perfil">
 
-        <div class="perfil_texto">
-            Perfil 👤
-
-            <div>
-                <img src="" alt="Foto de perfil">
+        <!-- Topo com Voltar e Foto -->
+        <div class="painel_topo_tela_perfil">
+            <div class="barra_topo_perfil">
+                <button class="retornar_tela_perfil" type="button" onclick="AbrirSecao('tela_inicial')">
+                    <svg class="icone_voltar_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span class="retorno_icone">Voltar</span>
+                </button>
+                <h1 class="perfil_texto">Perfil</h1>
             </div>
-        </div>
 
-        <button class="alterar_foto_perfil" type="button"
-            onclick="AlterarFoto()">
-            <div class="alterar_foto_perfil_texto">Alterar foto</div>
-        </button>
-
-        <div class="painel_esq_perfil">
-
-            <div class="nome_usuario">👱‍♀️ Nome de usuário</div>
-            <div class="idade_perfil">Idade</div>
-            <div class="altura_perfil">Altura</div>
-            <div class="peso_perfil">Peso</div>
-            <div class="email_perfil">E-mail</div>
-
-        </div>
-
-        <div class="painel_dir_perfil">
-
-            <div class="config_perfil">⚙ Configurações</div>
-
-            <button class="alterar_dados_pessoais" type="button"
-                onclick="AbrirSecao('dados_pessoais')">
-                <div class="alterar_dados_pessoais_texto">
-                    Alterar dados pessoais
+            <div class="painel_topo_perfil">
+                <div class="imagem_foto_perfil_tela_foto_perfil">
+                    <!-- Ícone padrão enquanto não houver foto -->
+                    <svg class="avatar_placeholder_svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <!-- Quando o JS preencher o src, a foto cobre o círculo -->
+                    <img id="foto_perfil_usuario" src="" alt="Foto de perfil" onload="this.style.display='block'" onerror="this.style.display='none'">
                 </div>
-            </button>
 
-            <button class="sair_da_conta" type="button"
-                onclick="AbrirDialogSair()">
-                <div class="sair_da_conta_texto">Sair da conta</div>
-            </button>
-
-            <button class="trocar_de_conta" type="button"
-                onclick="AbrirDialogTrocarConta()">
-                <div class="trocar_de_conta_texto">Trocar de conta</div>
-            </button>
-
+                <button class="alterar_foto_perfil" type="button" onclick="AlterarFoto()">
+                    Alterar foto
+                </button>
+            </div>
         </div>
 
-        <div class="texto_fofo_tela_perfil">
-            Sua jornada sempre será a mais bela 🌻
+        <!-- Painel Central (2 colunas) -->
+        <div class="painel_central_tela_perfil">
+            <div class="painel_esq_perfil">
+                <div class="lista_dados_perfil">
+                    <span class="nome_usuario">👱‍♀️ Nome de usuário</span>
+                    <span class="idade_perfil">Idade</span>
+                    <span class="altura_perfil">Altura</span>
+                    <span class="peso_perfil">Peso</span>
+                    <span class="email_perfil">E-mail</span>
+                </div>
+
+                <button class="alterar_dados_pessoais" type="button" onclick="AbrirSecao('dados_pessoais')">
+                    Alterar dados pessoais
+                </button>
+            </div>
+
+            <div class="painel_dir_perfil">
+                <span class="config_perfil">
+                    <svg class="icone_config_pequeno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    Configurações
+                </span>
+
+                <div class="acoes_conta_perfil">
+                    <button class="sair_da_conta" type="button" onclick="AbrirDialogSair()">
+                        Sair da conta
+                    </button>
+
+                    <button class="trocar_de_conta" type="button" onclick="AbrirDialogTrocarConta()">
+                        Trocar de conta
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frase Inferior -->
+        <div class="painel_baixo_tela_perfil">
+            <div class="painel_texto_fofo_tela_perfil">
+                <span class="texto_fofo_tela_perfil">
+                    Sua jornada sempre será a mais bela 🌻
+                </span>
+            </div>
         </div>
 
     </section>
-
-
-    <!-- TELA DE FOTO DE PERFIL -->
-    <section class="tela_foto_perfil">
-
-        <div class="menu_topo_foto_perfil">
-
-            <button class="retornar_foto_perfil" type="button"
-                onclick="VoltarSecao()">
-                <div class="retorno_icone">⬅</div>
-            </button>
-
-            <span class="titulo_foto_perfil">Foto de perfil</span>
-
-        </div>
-
-        <div class="painel_foto_perfil">
-
-            <div class="imagem_foto_perfil">
-                <img src="" alt="Foto de perfil">
-            </div>
-
-            <button class="alterar_foto_perfil" type="button"
-                onclick="AlterarFoto()">
-                <div class="alterar_foto_perfil_texto">Alterar foto</div>
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- DIÁLOGO DE TROCAR DE CONTA -->
-    <dialog class="janela_trocar_conta" id="dialog_trocar_conta">
-
-        <div class="botao_trocar_conta">🔄</div>
-
-        <button class="trocar_conta_fechar" type="button"
-            onclick="FecharDialogTrocarConta()">
-            <div class="trocar_conta_fechar_texto">✖</div>
-        </button>
-
-        <div class="confirmacao_trocar_conta_texto">
-            O que deseja fazer?
-        </div>
-
-        <button class="entrar_outra_conta" type="button"
-            onclick="EntrarOutraConta()">
-            <div class="entrar_outra_conta_texto">
-                Entrar em outra conta
-            </div>
-        </button>
-
-        <button class="criar_nova_conta" type="button"
-            onclick="CriarNovaConta()">
-            <div class="criar_nova_conta_texto">
-                Criar nova conta
-            </div>
-        </button>
-
-        <button class="cancelar_trocar_conta" type="button"
-            onclick="FecharDialogTrocarConta()">
-            <div class="cancelar_trocar_conta_texto">
-                Cancelar
-            </div>
-        </button>
-
-    </dialog>
-
-
-    <!-- DIÁLOGO DE SAIR DA CONTA -->
-    <dialog class="janela_sair_conta" id="dialog_sair_conta">
-
-        <div class="botao_exit">🚪</div>
-
-        <button class="sair_icone" type="button"
-            onclick="FecharDialogSair()">
-            <div class="sair_icone_texto">✖</div>
-        </button>
-
-        <div class="confirmacao_sair_da_conta">
-            Sair da conta?
-        </div>
-
-        <div class="confirmacao_sair">
-            Tem certeza que deseja sair da sua conta?
-        </div>
-
-        <button class="sair_botao" type="button"
-            onclick="SairConta()">
-            <div class="sair_texto">Sair</div>
-        </button>
-
-        <button class="cancelar_sair_botao" type="button"
-            onclick="FecharDialogSair()">
-            <div class="cancelar_sair_texto">Cancelar</div>
-        </button>
-
-    </dialog>
-
-    <script>
-
-        // ABRIR DIÁLOGO DE SAIR DA CONTA
-        function AbrirDialogSair() {
-            const dialog = document.getElementById("dialog_sair_conta");
-        
-            if (dialog && !dialog.open) {
-                dialog.showModal();
-            }
-        }
-        
-        // ABRIR DIÁLOGO DE TROCAR DE CONTA
-        function AbrirDialogTrocarConta() {
-            const dialog = document.getElementById("dialog_trocar_conta");
-        
-            if (dialog && !dialog.open) {
-                dialog.showModal();
-            }
-        }
-        
-        // FECHAR DIÁLOGO DE SAIR DA CONTA
-        function FecharDialogSair() {
-            document.getElementById("dialog_sair_conta").close();
-        }
-        
-        // FECHAR DIÁLOGO DE TROCAR DE CONTA
-        function FecharDialogTrocarConta() {
-            document.getElementById("dialog_trocar_conta").close();
-        }
-        
-        </script>
 
 </body>
 </html>

@@ -2359,3 +2359,40 @@ body::before {
         padding-top: 10px !important;
     }
 }
+/* ==========================================================================
+   TOPO EM TODAS AS TELAS (SAFARI + WEB APP) E OTIMIZAÇÃO DE FUNDOS
+   ========================================================================== */
+.tela {
+    padding-top: calc(env(safe-area-inset-top) + 28px) !important;
+    box-sizing: border-box;
+}
+
+.tela header,
+.tela [class*="topo"],
+.tela [class*="cabecalho"],
+.tela [class*="menu_topo"] {
+    padding-top: 6px;
+}
+
+@media (display-mode: standalone) {
+    .tela {
+        padding-top: calc(env(safe-area-inset-top) + 42px) !important;
+    }
+}
+.tela,
+.painel_fundo_secoes,
+.card_item_checklist,
+.fin_painel_mes,
+.cal_painel_mes,
+.cab_bloco_retangulo {
+    will-change: auto;
+}
+
+/* Se algum elemento tiver blur muito pesado em vários cartões, reduza para um valor leve */
+.card_item_checklist,
+.fin_painel_mes,
+.cal_painel_mes,
+.cab_bloco_retangulo {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}

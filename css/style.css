@@ -334,8 +334,8 @@ body {
     align-items: center;
     gap: 12px;
     background: rgba(42, 23, 66, 0.28);
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
     border: 1.5px solid var(--borda-suave);
     border-radius: 28px;
     box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.16), 0 4px 16px rgba(0, 0, 0, 0.22);
@@ -2319,7 +2319,7 @@ body::before {
     min-height: 100vh;
     z-index: -1;
     pointer-events: none;
-    background-image: url("./SUA_IMAGEM_AQUI");
+    
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

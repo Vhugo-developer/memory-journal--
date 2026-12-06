@@ -2303,3 +2303,43 @@ body::before {
 .painel_fundo_secoes {
     background-color: transparent !important;
 }
+
+/* ==========================================================================
+   AJUSTE FINAL TOPO E FUNDO CONTÍNUO NO IPHONE
+   ========================================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("./SUA_IMAGEM_AQUI");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.tela {
+    height: 100dvh;
+    min-height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    box-sizing: border-box;
+    padding-top: calc(env(safe-area-inset-top) + 28px);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.tela#inicial .menu_topo_inicial,
+.tela#inicial header,
+[class*="barra_topo"],
+[class*="topo_tela"] {
+    margin-top: 8px;
+    padding-top: 6px;
+}
